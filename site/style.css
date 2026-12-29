@@ -149,3 +149,4 @@ footer p+p{margin-top:8px}
 .trio a:hover span{text-decoration:underline;text-underline-offset:4px}
 @media(max-width:820px){.band .feature,.band .feature.flip{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:520px){.app-stem .sky .a,.app-petal .sky .a{width:290px;right:-28%;bottom:-6%}.app-stem .sky .b,.app-petal .sky .b{width:220px;left:-30%;bottom:-8%}}
+@media(max-width:520px){.app-petal .get .sky .a{right:-52%;bottom:-20%}.app-petal .get .sky .b{left:-44%}}
