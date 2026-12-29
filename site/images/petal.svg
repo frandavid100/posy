@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128" xmlns:c2pa="http://c2pa.org/manifest">
+  <title>Petal</title>
+  <desc>A fan of orange slides, lighter towards the back; the front slide shows a five-petal flower.</desc>
+  <!-- Slides behind, fanned out and lighter the further back they are. -->
+  <g transform="rotate(-14 64 108)">
+    <rect x="30" y="36" width="68" height="56" rx="6" fill="#ffa348"/>
+    <rect x="30" y="32" width="68" height="56" rx="6" fill="#ffbe6f"/>
+  </g>
+  <g transform="rotate(10 64 108)">
+    <rect x="30" y="42" width="68" height="56" rx="6" fill="#e66100"/>
+    <rect x="30" y="38" width="68" height="56" rx="6" fill="#ffa348"/>
+  </g>
+  <!-- Front slide: the front profile ends on the GNOME template baseline, y=116. -->
+  <rect x="18" y="64" width="92" height="52" rx="8" fill="#c64600"/>
+  <rect x="18" y="60" width="92" height="52" rx="8" fill="#ff7800"/>
+  <rect x="24" y="66" width="80" height="40" rx="3" fill="#f6f5f4"/>
+  <rect x="32" y="74" width="26" height="4" rx="2" fill="#e66100"/>
+  <rect x="32" y="84" width="22" height="4" rx="2" fill="#9a9996"/>
+  <rect x="32" y="94" width="16" height="4" rx="2" fill="#9a9996"/>
+  <!-- Five-petal flower. -->
+  <g fill="#ffa348">
+    <ellipse cx="84" cy="78" rx="6" ry="8"/>
+    <ellipse cx="84" cy="78" rx="6" ry="8" transform="rotate(72 84 86)"/>
+    <ellipse cx="84" cy="78" rx="6" ry="8" transform="rotate(144 84 86)"/>
+    <ellipse cx="84" cy="78" rx="6" ry="8" transform="rotate(216 84 86)"/>
+    <ellipse cx="84" cy="78" rx="6" ry="8" transform="rotate(288 84 86)"/>
+  </g>
+  <circle cx="84" cy="86" r="5" fill="#e66100"/>
+</svg>
