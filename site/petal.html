@@ -12,6 +12,7 @@
 <link rel="alternate" hreflang="es" href="https://frandavid100.github.io/posy/petal-es.html">
 <link rel="icon" href="images/petal.svg" type="image/svg+xml">
 <link rel="stylesheet" href="style.css">
+<script src="posy.js"></script>
 </head>
 <body class="app-petal">
 <header class="hero">
@@ -20,7 +21,7 @@
     <nav>
       <a class="name" href="petal.html">Petal</a>
       <a class="far" href="#petal-why">Why Petal</a>
-      <a href="index.html">The whole family</a>
+      <a href="index.html#petal">The whole family</a>
       <a href="petal-es.html" hreflang="es" lang="es">Español</a>
     </nav>
     <div class="intro">
@@ -61,7 +62,7 @@
         <h2><span>And now,</span> <span>all eyes on you.</span></h2>
         <p>One click, and your presentation fills the screen. Your notes stay on another, just for you.</p>
       </div>
-      <div class="figure"><img class="shot" src="images/en/petal-show.png" width="1074" height="624" alt="A slide filling the whole screen" loading="lazy"></div>
+      <div class="clip figure"><img class="shot" src="images/en/petal-show.png" width="1074" height="624" alt="A slide filling the whole screen" loading="lazy"><video class="wide" data-src="images/en/petal-show.mp4" muted playsinline preload="none" aria-hidden="true" tabindex="-1"></video><button type="button" hidden data-play="See it in motion" data-pause="Pause" aria-label="See it in motion"></button></div>
     </div>
   </section>
   <section class="word">
@@ -93,11 +94,11 @@
     <h2>Your next idea starts here.</h2>
     <p>And the PowerPoint presentations you already have carry on here.</p>
     <div class="buttons">
-      <a class="button" href="https://dl.flatpark.org/io.github.frandavid100.petal.flatpakref">For Linux</a>
+      <a class="button" href="flatpak+https://dl.flatpark.org/io.github.frandavid100.petal.flatpakref">For Linux</a>
       <a class="button" href="https://github.com/frandavid100/petal/releases/download/v0.1.0-alpha.3-windows.1/Petal-0.1.0-alpha.3-windows.1-x86_64-setup.exe">For Windows</a>
       <a class="button" href="https://github.com/frandavid100/petal/releases/download/v0.1.0-alpha.3-macos.1/Petal-0.1.0-alpha.3-macos.1-arm64.dmg">For Mac</a>
     </div>
-    <p class="note">On Linux, open the downloaded file with your software store: Petal installs from FlatPark and updates along with your other apps.</p>
+    <p class="note">On Linux, the button opens your software store: Petal installs from FlatPark and updates along with your other apps. Store not opening? <a href="https://dl.flatpark.org/io.github.frandavid100.petal.flatpakref">Download the installer</a> and open it there.</p>
     <p class="note">On Linux and Windows you need a 64-bit Intel or AMD processor; on a Mac, an Apple chip and macOS 15 or later.</p>
     <p class="note">The versions for Windows 10 and 11 and for Mac are experimental. They have only been through automatic tests: nobody has tried them by hand yet.</p>
     <details>
