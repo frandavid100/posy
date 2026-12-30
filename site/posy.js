@@ -3,6 +3,19 @@
   const root = document.documentElement;
   const calm = matchMedia("(prefers-reduced-motion: reduce)");
 
+  // The bare address opens in the visitor's language: the one chosen in the menu, or else the browser's.
+  // Links to a page in a given language are left alone. Nothing is sent anywhere.
+  if (/\/$/.test(location.pathname)) {
+    let language = "";
+    try { language = localStorage.language; } catch {}
+    language ||= navigator.languages.map((tag) => tag.slice(0, 2).toLowerCase()).find((tag) => /^(en|es|de)$/.test(tag));
+    if (/^(es|de)$/.test(language)) location.replace(language + ".html" + location.search + location.hash);
+  }
+  addEventListener("click", (event) => {
+    const link = event.target.closest?.("nav a[hreflang]");
+    if (link) try { localStorage.language = link.hreflang; } catch {}
+  });
+
   // Which system is this? Phones, tablets and anything unknown keep the link to the download section.
   const ua = navigator.userAgent, platform = navigator.userAgentData?.platform || "";
   const os = /Android|iPhone|iPad|CrOS/.test(ua) || navigator.userAgentData?.mobile ? ""

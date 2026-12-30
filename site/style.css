@@ -251,3 +251,4 @@ footer p+p{margin-top:8px}
   19%,43%{transform:none}
   45%{transform:translateY(-9px) rotate(calc(var(--tilt)*.5))}
 }
+.langs{display:flex;gap:14px}
