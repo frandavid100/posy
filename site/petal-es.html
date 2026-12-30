@@ -98,21 +98,11 @@
       <a class="button" href="https://github.com/frandavid100/petal/releases/download/v0.1.0-alpha.3-windows.1/Petal-0.1.0-alpha.3-windows.1-x86_64-setup.exe">Para Windows</a>
       <a class="button" href="https://github.com/frandavid100/petal/releases/download/v0.1.0-alpha.3-macos.1/Petal-0.1.0-alpha.3-macos.1-arm64.dmg">Para Mac</a>
     </div>
-    <p class="note">En Linux, el botón abre tu tienda de aplicaciones: Petal se instala desde FlatPark y se actualiza con tus demás apps. ¿No se abre la tienda? <a href="https://dl.flatpark.org/io.github.frandavid100.petal.flatpakref">Descarga el instalador</a> y ábrelo con ella.</p>
-    <p class="note">En Linux y Windows hace falta un procesador Intel o AMD de 64 bits; en Mac, un chip de Apple y macOS 15 o posterior.</p>
-    <p class="note">Las versiones para Windows 10 y 11 y para Mac son experimentales. Solo han pasado pruebas automáticas: nadie las ha probado a mano todavía.</p>
+    <p class="note">¿No se abre la tienda en Linux? <a href="https://dl.flatpark.org/io.github.frandavid100.petal.flatpakref">Descarga el instalador</a>.</p>
+    <p class="note">Las versiones para Windows y Mac son experimentales.</p>
     <details>
       <summary>¿Tu Mac no deja abrirlo?</summary>
       <p class="note">Apple no ha revisado esta versión, y macOS puede bloquearla la primera vez. Si confías en la descarga, ve a Ajustes del Sistema, entra en Privacidad y seguridad y elige «Abrir igualmente».</p>
-    </details>
-    <details>
-      <summary>¿Prefieres el terminal?</summary>
-      <div class="code">
-        <pre id="commands">flatpak remote-add --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo
-flatpak remote-add --if-not-exists flatpark https://dl.flatpark.org/flatpark.flatpakrepo
-flatpak install flatpark io.github.frandavid100.petal</pre>
-        <button type="button" id="copy" data-done="Copiado">Copiar</button>
-      </div>
     </details>
     <details>
       <summary>Otras formas de conseguirlo</summary>
@@ -121,6 +111,13 @@ flatpak install flatpark io.github.frandavid100.petal</pre>
           <li><a href="https://github.com/frandavid100/petal/releases/download/v0.1.0-alpha.3-windows.1/Petal-0.1.0-alpha.3-windows.1-x86_64-portable.zip"><span><b>Windows, sin instalar nada</b><small>Un archivo ZIP: extráelo y abre bin\petal.exe</small></span></a></li>
           <li><a href="https://github.com/frandavid100/petal/releases"><span><b>Todas las versiones</b><small>Con las novedades de cada una</small></span></a></li>
       </ul>
+      <div class="code">
+        <pre id="commands">flatpak remote-add --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo
+flatpak remote-add --if-not-exists flatpark https://dl.flatpark.org/flatpark.flatpakrepo
+flatpak install flatpark io.github.frandavid100.petal</pre>
+        <button type="button" id="copy" data-done="Copiado">Copiar</button>
+      </div>
+      <p class="note">En Linux y Windows hace falta un procesador Intel o AMD de 64 bits; en Mac, un chip de Apple y macOS 15 o posterior.</p>
     </details>
   </section>
 </main>

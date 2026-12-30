@@ -218,3 +218,5 @@ footer p+p{margin-top:8px}
 .proof a{color:#fff;font-weight:600;white-space:nowrap}
 .sea .fine{margin-top:18px;font-size:17px;line-height:1.55}
 .sea .fine a{color:inherit}
+.get .box+.code{margin-top:12px}
+.get .code+.note{margin-top:14px}
