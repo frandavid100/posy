@@ -32,7 +32,7 @@
         <a class="button" href="#stem-get">Get Stem</a>
         <a class="button quiet" href="#stem-why">See why you’ll like it</a>
       </div>
-      <p class="note">Free. Still an early version, for Linux.</p>
+      <p class="note">Free. Still an early version, for Linux, Windows and Mac.</p>
     </div>
     <img class="shot" src="images/en/stem-main.png" width="1074" height="890" alt="A garden harvest in Stem, with a table, a chart and a thumbnail of each sheet alongside">
   </div>
@@ -94,10 +94,17 @@
     <h2>Your sums start here.</h2>
     <p>And the Excel workbooks you already have carry on here.</p>
     <div class="buttons">
-      <a class="button" href="flatpak+https://dl.flatpark.org/io.github.frandavid100.stem.flatpakref">Install on Linux</a>
+      <a class="button" href="flatpak+https://dl.flatpark.org/io.github.frandavid100.stem.flatpakref">For Linux</a>
+      <a class="button" href="https://github.com/frandavid100/stem/releases/download/v0.1.0-alpha.7-windows.1/Stem-0.1.0-alpha.7-windows.1-x86_64-setup.exe">For Windows</a>
+      <a class="button" href="https://github.com/frandavid100/stem/releases/download/v0.1.0-alpha.7-macos.1/Stem-0.1.0-alpha.7-macos.1-arm64.dmg">For Mac</a>
     </div>
-    <p class="note">The button opens your software store. Stem installs from FlatPark and updates along with your other apps. You need a 64-bit Intel or AMD processor.</p>
-    <p class="note">Store not opening? <a href="https://dl.flatpark.org/io.github.frandavid100.stem.flatpakref">Download the installer</a> and open it there.</p>
+    <p class="note">On Linux, the button opens your software store: Stem installs from FlatPark and updates along with your other apps. Store not opening? <a href="https://dl.flatpark.org/io.github.frandavid100.stem.flatpakref">Download the installer</a> and open it there.</p>
+    <p class="note">On Linux and Windows you need a 64-bit Intel or AMD processor; on a Mac, an Apple chip and macOS 15 or later.</p>
+    <p class="note">The versions for Windows 10 and 11 and for Mac are experimental. They have only been through automatic tests: nobody has tried them by hand yet.</p>
+    <details>
+      <summary>Won’t open on your Mac?</summary>
+      <p class="note">Apple hasn’t reviewed this version, so macOS may block it the first time. If you trust the download, go to System Settings, open Privacy &amp; Security and choose “Open Anyway”.</p>
+    </details>
     <details>
       <summary>Prefer the terminal?</summary>
       <div class="code">
@@ -110,7 +117,8 @@ flatpak install flatpark io.github.frandavid100.stem</pre>
     <details>
       <summary>Other ways to get it</summary>
       <ul class="box">
-          <li><a href="https://github.com/frandavid100/stem/releases/download/v0.1.0-alpha.6/Stem-0.1.0-alpha.6-x86_64.flatpak"><span><b>Linux, without FlatPark</b><small>A Flatpak file to download and open</small></span></a></li>
+          <li><a href="https://github.com/frandavid100/stem/releases/download/v0.1.0-alpha.7/Stem-0.1.0-alpha.7-x86_64.flatpak"><span><b>Linux, without FlatPark</b><small>A Flatpak file to download and open</small></span></a></li>
+          <li><a href="https://github.com/frandavid100/stem/releases/download/v0.1.0-alpha.7-windows.1/Stem-0.1.0-alpha.7-windows.1-x86_64-portable.zip"><span><b>Windows, with nothing to install</b><small>A ZIP file: extract it and open bin\stem.exe</small></span></a></li>
           <li><a href="https://github.com/frandavid100/stem/releases"><span><b>All versions</b><small>With what’s new in each one</small></span></a></li>
       </ul>
     </details>
