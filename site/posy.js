@@ -42,6 +42,7 @@
     button.parentNode.hidden = false;
     const hint = page.querySelector(".hint");
     hint.textContent = hint.dataset[os];
+    hint.hidden = false;
   }
 
   // Short clips over the screenshots. Each one plays while it is in view, rests on its last frame and starts again.
