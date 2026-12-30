@@ -33,7 +33,7 @@
   const os = /Android|iPhone|iPad|CrOS/.test(ua) || navigator.userAgentData?.mobile ? ""
     : /Windows/.test(platform + ua) ? "windows"
     : /mac/i.test(platform + ua) ? (navigator.maxTouchPoints > 1 ? "" : "mac")
-    : /Linux/.test(platform + ua) && !/aarch64|armv/.test(ua) ? "linux" : "";
+    : /Linux/.test(platform + ua) && !/armv/.test(ua) ? "linux" : "";
   if (os) root.dataset.os = os;
   const handheld = /Android|iPhone|iPad|iPod/.test(ua) || navigator.userAgentData?.mobile || (/Mac/.test(ua) && navigator.maxTouchPoints > 1);
 
