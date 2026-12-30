@@ -54,34 +54,27 @@
   }
 
   // Going from the front page to an app: its band, icon and screenshot become the top of its page, and back.
-  const parts = {
-    front: (view, app) => ({ field: `#${app}, #${app}-en`, icon: ".icon", words: ".feature > div:not(.figure)", shot: ".shot" }),
-    app: () => ({ field: ".hero .sky", icon: ".hero .icon", "words-app": ".hero .intro", shot: ".hero .shot", bar: ".hero nav" }),
-  };
+  // The website of Leaf, in its own repository, uses the same names.
+  const front = { icon: ".icon", words: ".feature > div:not(.figure)", shot: ".shot" };
+  const inside = { field: ".sky", icon: ".icon", "words-app": ".intro", shot: ".shot", bar: "nav" };
   function name(view, app) {
-    const front = view.classList.contains("suite");
-    let scope = view;
-    if (front) {
-      scope = view.querySelector(`.band.${app}-band`);
-      if (!scope) return () => {};
-      const box = scope.getBoundingClientRect();
-      if (box.bottom < 0 || box.top > innerHeight) return () => {};
-    }
-    const named = [];
-    for (const [key, selector] of Object.entries(parts[front ? "front" : "app"](view, app))) {
-      const element = front && key === "field" ? scope : scope.querySelector(selector);
-      if (element) { element.style.viewTransitionName = key; named.push(element); }
-    }
-    return () => named.forEach((element) => { element.style.viewTransitionName = ""; });
+    const suite = view.classList.contains("suite");
+    const scope = view.querySelector(suite ? `#${app}, #${app}-en` : ".hero");
+    const box = scope?.getBoundingClientRect();
+    if (!box || box.bottom < 0 || box.top > innerHeight) return () => {};
+    const named = suite ? [[scope, "field"]] : [];
+    for (const [key, selector] of Object.entries(suite ? front : inside)) named.push([scope.querySelector(selector), key]);
+    for (const [element, key] of named) element.style.viewTransitionName = key;
+    return () => named.forEach(([element]) => { element.style.viewTransitionName = ""; });
   }
-  const appOf = (text) => /(stem|petal)/.exec(text || "")?.[1];
+  const appOf = (text) => /leaf|stem|petal/.exec(text || "")?.[0];
   window.posy = { name, appOf, calm };
   const here = () => document.body.classList.contains("suite") ? "" : appOf(document.body.className);
   let clicked = ""; // for browsers that do not say where the visitor is going
   addEventListener("click", (event) => { clicked = event.target.closest?.("a[href]")?.href || ""; });
   addEventListener("pageswap", (event) => {
     if (!event.viewTransition) return;
-    const app = here() || appOf((event.activation?.entry?.url || clicked).split("/").pop());
+    const app = here() || appOf((event.activation?.entry?.url || clicked).split("#")[0]);
     if (app) event.viewTransition.finished.finally(name(document.body, app));
     try { sessionStorage.from = here() || ""; } catch {}
   });
