@@ -13,12 +13,9 @@
 
   function install() {
     if (!os) return;
-    for (const link of document.querySelectorAll("a[data-linux]")) {
-      if (link.dataset[os]) link.href = link.dataset[os];
-      else link.hidden = true;
-    }
-    for (const text of document.querySelectorAll(".state[data-linux]")) text.textContent = text.dataset[os];
-    if (os === "linux") for (const text of document.querySelectorAll(".state.file")) text.hidden = false;
+    // Where an app has nothing for this system yet, the button keeps leading to its download section.
+    for (const link of document.querySelectorAll("a[data-linux]")) if (link.dataset[os]) link.href = link.dataset[os];
+    if (os === "linux") for (const text of document.querySelectorAll(".state")) text.hidden = false;
   }
 
   // Short clips over the screenshots: each plays once when it comes into view, and stops on its last frame.

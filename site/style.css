@@ -205,5 +205,5 @@ footer p+p{margin-top:8px}
 @keyframes sway{25%{transform:rotate(1.4deg)}75%{transform:rotate(-1.4deg)}}
 @keyframes rise{from{translate:0 45%;rotate:var(--turn,0deg);scale:var(--from,.85)}}
 @keyframes up{from{opacity:0;translate:0 56px}}
-.band .state a,.get .note a{color:inherit}.band .state.file{margin-top:2px!important}
+.band .state a,.get .note a{color:inherit}
 @media(max-width:520px){.clip button{width:36px;height:36px;scale:1}}
