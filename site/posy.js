@@ -14,7 +14,7 @@
 
   // The apps are for computers, so on a phone the button sends the link there instead.
   function sendAlong(button) {
-    const url = new URL(button.dataset.page, location.href).href, app = button.closest(".band").querySelector(".icon + h2 span").textContent.replace(",", "");
+    const url = button.parentNode.querySelector(".quiet").href, app = button.closest(".band").querySelector(".icon + h2 span").textContent.replace(",", "");
     const status = button.closest(".band").querySelector(".sent");
     button.textContent = button.dataset.send;
     button.ariaLabel = `${button.dataset.send}: ${app}`;
