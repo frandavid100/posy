@@ -137,6 +137,16 @@
     bouquet.addEventListener("pointerover", (event) => { if (event.pointerType === "mouse") swing(event); });
   }
 
+  // The papers wait inside the folder, and peek out one by one when it comes into view.
+  // Without this script, or with less movement, they are simply there.
+  function tease(folder) {
+    folder.classList.add("tease");
+    new IntersectionObserver(([entry]) => {
+      if (entry.intersectionRatio >= 0.6) folder.classList.add("play");
+      else if (!entry.isIntersecting) folder.classList.remove("play"); // ready for the next visit
+    }, { threshold: [0, 0.6] }).observe(folder);
+  }
+
   // Going from the front page to an app: its band, icon and screenshot become the top of its page, and back.
   // The invitations at the end of each page do the same.
   const front = { icon: ".icon", words: ".feature > div:not(.figure)", shot: ".shot" };
@@ -175,5 +185,5 @@
     const clear = name(document.body, app);
     event.viewTransition.finished.finally(clear);
   });
-  addEventListener("DOMContentLoaded", () => { install(); clips(); document.querySelectorAll(".bouquet").forEach(touchable); });
+  addEventListener("DOMContentLoaded", () => { install(); clips(); document.querySelectorAll(".bouquet").forEach(touchable); document.querySelectorAll(".folder").forEach(tease); });
 })();
