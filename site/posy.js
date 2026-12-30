@@ -44,40 +44,63 @@
     hint.textContent = hint.dataset[os];
   }
 
-  // Short clips over the screenshots: each plays once when it comes into view, and stops on its last frame.
+  // Short clips over the screenshots. Each one plays while it is in view, rests on its last frame and starts again.
+  // The files are smaller than the screenshots, so there is no need to spare them.
   function clips() {
-    const still = calm.matches || navigator.connection?.saveData;
+    const figures = [...document.querySelectorAll(".clip")];
+    const start = (figure) => {
+      const video = figure.querySelector("video");
+      if (!video.src) video.src = video.dataset.src;
+      if (video.ended) { figure.classList.remove("on"); video.currentTime = 0; }
+      figure.dataset.running = "1";
+      show(figure);
+      video.play().catch(() => { if (video.paused) stop(figure); });
+    };
+    const stop = (figure) => {
+      clearTimeout(figure.rest);
+      delete figure.dataset.running;
+      figure.querySelector("video").pause();
+      show(figure);
+    };
+    const show = (figure) => {
+      const button = figure.querySelector("button"), running = "running" in figure.dataset;
+      button.classList.toggle("playing", running);
+      button.ariaLabel = running ? button.dataset.pause : button.dataset.play;
+    };
+    const wanted = (figure) => figure.inView && !figure.stopped && !calm.matches;
     const seen = new IntersectionObserver((entries) => {
       for (const { target, isIntersecting } of entries) {
-        const video = target.querySelector("video");
-        if (!isIntersecting) { if (!video.ended) video.pause(); }
-        else if (!still && !video.dataset.stopped && !video.ended) start(video);
+        target.inView = isIntersecting;
+        if (!isIntersecting) stop(target);
+        else if (wanted(target)) start(target);
       }
-    }, { threshold: 0.6 });
-    function start(video) {
-      if (!video.src) video.src = video.dataset.src;
-      video.play().catch(() => {});
-    }
-    for (const figure of document.querySelectorAll(".clip")) {
+    }, { threshold: 0.4 });
+    for (const figure of figures) {
       const video = figure.querySelector("video"), button = figure.querySelector("button");
-      const show = () => {
-        const playing = !video.paused && !video.ended;
-        button.classList.toggle("playing", playing);
-        button.ariaLabel = playing ? button.dataset.pause : button.dataset.play;
-      };
       button.hidden = false;
-      button.addEventListener("click", () => {
-        if (video.paused || video.ended) { delete video.dataset.stopped; start(video); }
-        else { video.dataset.stopped = "1"; video.pause(); }
+      button.addEventListener("click", (event) => {
+        figure.stopped = "running" in figure.dataset;
+        figure.stopped ? stop(figure) : start(figure);
       });
-      for (const event of ["play", "pause", "ended"]) video.addEventListener(event, show);
       video.addEventListener("playing", () => figure.classList.add("on"));
+      video.addEventListener("ended", () => {
+        if (wanted(figure)) figure.rest = setTimeout(() => start(figure), 2500);
+        else stop(figure);
+      });
       seen.observe(figure);
     }
+    // Some phones only let a video play after a touch, and a page that comes back from memory is paused.
+    const resume = () => { for (const figure of figures) if (wanted(figure) && !("running" in figure.dataset)) start(figure); };
+    addEventListener("touchend", (event) => { if (!event.target.closest(".clip button")) resume(); }, { passive: true });
+    addEventListener("pageshow", (event) => { if (event.persisted) { figures.forEach(stop); resume(); } });
+    // The bouquet rests while nobody is looking at it.
+    const rest = new IntersectionObserver((entries) => {
+      for (const { target, isIntersecting } of entries) target.classList.toggle("away", !isIntersecting);
+    });
+    for (const bouquet of document.querySelectorAll(".bouquet")) rest.observe(bouquet);
   }
 
   // Going from the front page to an app: its band, icon and screenshot become the top of its page, and back.
-  // The website of Leaf, in its own repository, uses the same names.
   const front = { icon: ".icon", words: ".feature > div:not(.figure)", shot: ".shot" };
   const inside = { field: ".sky", icon: ".icon", "words-app": ".intro", shot: ".shot", bar: "nav" };
   function name(view, app) {
@@ -87,6 +110,7 @@
     if (!box || box.bottom < 0 || box.top > innerHeight) return () => {};
     const named = suite ? [[scope, "field"]] : [];
     for (const [key, selector] of Object.entries(suite ? front : inside)) named.push([scope.querySelector(selector), key]);
+    for (const figure of scope.querySelectorAll(".clip.on")) figure.classList.remove("on"); // the still picture travels
     for (const [element, key] of named) element.style.viewTransitionName = key;
     return () => named.forEach(([element]) => { element.style.viewTransitionName = ""; });
   }
