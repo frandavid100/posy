@@ -15,7 +15,15 @@
       return; // the page it leads to does the rest, and is the only one counted
     }
   }
+  // The language menu opens without any help; this closes it on a click elsewhere, or with Escape.
+  const shut = (keep) => { for (const menu of document.querySelectorAll(".langs[open]")) if (!menu.contains(keep)) menu.open = false; };
+  addEventListener("keydown", (event) => {
+    const menu = event.key === "Escape" && document.querySelector(".langs[open]");
+    if (menu) { menu.open = false; menu.querySelector("summary").focus(); }
+  });
+  addEventListener("focusin", (event) => shut(event.target));
   addEventListener("click", (event) => {
+    shut(event.target);
     const link = event.target.closest?.("nav a[hreflang]");
     if (link) try { localStorage.language = link.hreflang; } catch {}
   });

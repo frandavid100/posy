@@ -251,4 +251,13 @@ footer p+p{margin-top:8px}
   19%,43%{transform:none}
   45%{transform:translateY(-9px) rotate(calc(var(--tilt)*.5))}
 }
-.langs{display:flex;gap:14px}
+/* The language menu */
+.langs{position:relative;z-index:5}
+.langs summary{display:flex;align-items:center;gap:7px;margin:0;padding-block:9px;font-size:16px;list-style:none}
+.langs summary::-webkit-details-marker{display:none}
+.langs summary::after{content:"";width:7px;height:7px;margin-top:-4px;border:solid;border-width:0 2px 2px 0;rotate:45deg}
+.langs[open] summary::after{rotate:225deg;margin-top:4px}
+.langs ul{position:absolute;right:-6px;top:calc(100% + 2px);min-width:168px;list-style:none;padding:6px;border-radius:14px;background:light-dark(#fff,#36363a);box-shadow:0 0 0 1px #0000000d,0 6px 20px #0004}
+.langs li a,.suite .hero nav .langs li a{display:flex;align-items:center;justify-content:space-between;padding:10px 12px;border-radius:9px;color:var(--ink);font-weight:500}
+.langs li a:hover{background:light-dark(#0000000f,#ffffff17);text-decoration:none}
+.langs [aria-current]::after{content:"";width:6px;height:11px;margin:-3px 3px 0;border:solid;border-width:0 2px 2px 0;rotate:45deg}
