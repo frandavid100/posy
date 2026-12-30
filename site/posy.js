@@ -9,7 +9,11 @@
     let language = "";
     try { language = localStorage.language; } catch {}
     language ||= navigator.languages.map((tag) => tag.slice(0, 2).toLowerCase()).find((tag) => /^(en|es|de)$/.test(tag));
-    if (/^(es|de)$/.test(language)) location.replace(language + ".html" + location.search + location.hash);
+    if (/^(es|de)$/.test(language)) {
+      try { sessionStorage.referrer = document.referrer; } catch {} // for the count below
+      location.replace(language + ".html" + location.search + location.hash);
+      return; // the page it leads to does the rest, and is the only one counted
+    }
   }
   addEventListener("click", (event) => {
     const link = event.target.closest?.("nav a[hreflang]");
@@ -198,5 +202,27 @@
     const clear = name(document.body, app);
     event.viewTransition.finished.finally(clear);
   });
+
+  // Visits are counted with GoatCounter: no cookies, and nobody is followed. Everything works the same without it.
+  if (location.hostname === "frandavid100.github.io") {
+    let before = null;
+    try { before = sessionStorage.getItem("referrer"); sessionStorage.removeItem("referrer"); } catch {}
+    const outside = (from = document.referrer) => before ?? (from.startsWith(location.origin) ? "" : from);
+    window.goatcounter = { referrer: outside };
+    const script = document.createElement("script");
+    script.async = true;
+    script.dataset.goatcounter = "https://frandavid100.goatcounter.com/count";
+    script.src = "https://gc.zgo.at/count.js";
+    document.head.append(script);
+    // Which app is being installed, and on what: install-leaf-linux
+    addEventListener("click", (event) => {
+      try {
+        const href = event.target.closest?.(".band .buttons a, #todas, .get a, .state a")?.href || "";
+        const app = /frandavid100[./](leaf|stem|petal)/.exec(href)?.[1];
+        const system = /windows/i.test(href) ? "windows" : /macos/i.test(href) ? "mac" : /flatpak|UBUNTU|appimage/i.test(href) ? "linux" : "";
+        if (app && system) window.goatcounter.count?.({ path: `install-${app}-${system}`, title: `Install ${app} on ${system}`, event: true });
+      } catch {} // counting must never get in the way of a download
+    }, true);
+  }
   addEventListener("DOMContentLoaded", () => { install(); clips(); document.querySelectorAll(".bouquet").forEach(touchable); document.querySelectorAll(".folder").forEach(tease); });
 })();
