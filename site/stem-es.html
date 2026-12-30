@@ -93,12 +93,28 @@
     <h2>Tus cuentas empiezan aquí.</h2>
     <p>Y los libros de Excel que ya tienes siguen aquí.</p>
     <div class="buttons">
-      <a class="button" href="https://github.com/frandavid100/stem/releases/download/v0.1.0-alpha.6/Stem-0.1.0-alpha.6-x86_64.flatpak">Descargar para Linux</a>
-      <a class="button quiet" href="https://github.com/frandavid100/stem/releases">Todas las versiones</a>
+      <a class="button" href="https://dl.flatpark.org/io.github.frandavid100.stem.flatpakref">Instalar en Linux</a>
     </div>
-    <p class="note">Un archivo Flatpak para descargar y abrir, en ordenadores con procesador Intel o AMD de 64 bits.</p>
+    <p class="note">Abre el archivo que se descarga con tu tienda de aplicaciones. Stem se instala desde FlatPark y se actualiza con tus demás apps. Hace falta un procesador Intel o AMD de 64 bits.</p>
+    <details>
+      <summary>¿Prefieres el terminal?</summary>
+      <div class="code">
+        <pre id="commands">flatpak remote-add --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo
+flatpak remote-add --if-not-exists flatpark https://dl.flatpark.org/flatpark.flatpakrepo
+flatpak install flatpark io.github.frandavid100.stem</pre>
+        <button type="button" id="copy" data-done="Copiado">Copiar</button>
+      </div>
+    </details>
+    <details>
+      <summary>Otras formas de conseguirlo</summary>
+      <ul class="box">
+          <li><a href="https://github.com/frandavid100/stem/releases/download/v0.1.0-alpha.6/Stem-0.1.0-alpha.6-x86_64.flatpak"><span><b>Linux, sin FlatPark</b><small>Un archivo Flatpak para descargar y abrir</small></span></a></li>
+          <li><a href="https://github.com/frandavid100/stem/releases"><span><b>Todas las versiones</b><small>Con las novedades de cada una</small></span></a></li>
+      </ul>
+    </details>
   </section>
 </main>
 <footer><div class="wrap"><p>Stem es un proyecto independiente. Una persona lo diseña y lo prueba, agentes de IA escriben buena parte del código y el motor libre <a href="https://github.com/storytold/gridcraft">GridCraft</a> trabaja entre bastidores.</p><p>El huerto de las capturas es un ejemplo ficticio.</p></div></footer>
+<script src="copy.js"></script>
 </body>
 </html>

@@ -93,12 +93,28 @@
     <h2>Your sums start here.</h2>
     <p>And the Excel workbooks you already have carry on here.</p>
     <div class="buttons">
-      <a class="button" href="https://github.com/frandavid100/stem/releases/download/v0.1.0-alpha.6/Stem-0.1.0-alpha.6-x86_64.flatpak">Download for Linux</a>
-      <a class="button quiet" href="https://github.com/frandavid100/stem/releases">All versions</a>
+      <a class="button" href="https://dl.flatpark.org/io.github.frandavid100.stem.flatpakref">Install on Linux</a>
     </div>
-    <p class="note">One Flatpak file to download and open, for computers with a 64-bit Intel or AMD processor.</p>
+    <p class="note">Open the downloaded file with your software store. Stem installs from FlatPark and updates along with your other apps. You need a 64-bit Intel or AMD processor.</p>
+    <details>
+      <summary>Prefer the terminal?</summary>
+      <div class="code">
+        <pre id="commands">flatpak remote-add --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo
+flatpak remote-add --if-not-exists flatpark https://dl.flatpark.org/flatpark.flatpakrepo
+flatpak install flatpark io.github.frandavid100.stem</pre>
+        <button type="button" id="copy" data-done="Copied">Copy</button>
+      </div>
+    </details>
+    <details>
+      <summary>Other ways to get it</summary>
+      <ul class="box">
+          <li><a href="https://github.com/frandavid100/stem/releases/download/v0.1.0-alpha.6/Stem-0.1.0-alpha.6-x86_64.flatpak"><span><b>Linux, without FlatPark</b><small>A Flatpak file to download and open</small></span></a></li>
+          <li><a href="https://github.com/frandavid100/stem/releases"><span><b>All versions</b><small>With what’s new in each one</small></span></a></li>
+      </ul>
+    </details>
   </section>
 </main>
 <footer><div class="wrap"><p>Stem is an independent project. One person designs and tests it, AI agents write much of the code, and the free <a href="https://github.com/storytold/gridcraft">GridCraft</a> engine works behind the scenes.</p><p>The garden in the screenshots is a fictional example.</p></div></footer>
+<script src="copy.js"></script>
 </body>
 </html>

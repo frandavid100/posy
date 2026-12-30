@@ -153,3 +153,5 @@ footer p+p{margin-top:8px}
 .app-stem .get .sky .a{width:clamp(260px,32vw,500px);right:-7%;bottom:-22%}.app-stem .get .sky .b{width:clamp(200px,25vw,390px);left:-7%;bottom:-26%}
 @media(max-width:900px){.app-stem .get .sky .a{width:200px;right:-90px;bottom:-60px}.app-stem .get .sky .b{width:160px;left:-80px;bottom:-60px}}
 @media(max-width:520px){.app-stem .get{padding-bottom:140px}.app-stem .get .sky .a{width:170px;right:-60px;bottom:-60px}.app-stem .get .sky .b{width:140px;left:-50px;bottom:-60px}}
+.all .code{max-width:680px;margin-top:30px;background:light-dark(#f1f3f6,#ffffff14)}
+.get details .note{margin-top:4px}

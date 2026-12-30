@@ -87,10 +87,17 @@
       <div class="figure art"><img src="images/yours-leaf.svg" width="640" height="530" alt="" loading="lazy"></div>
     </div>
   </section>
-  <section class="close">
+  <section class="close all" id="install">
     <div class="trio"><a href="https://frandavid100.github.io/leaf/"><img src="images/leaf.svg" width="128" height="128" alt=""><span>Leaf</span></a><a href="stem.html"><img src="images/stem.svg" width="128" height="128" alt=""><span>Stem</span></a><a href="petal.html"><img src="images/petal.svg" width="128" height="128" alt=""><span>Petal</span></a></div>
-    <h2>Start with Leaf.</h2>
-    <p>It’s the oldest of the three. Stem and Petal are ready to try too.</p>
+    <h2>Take all three.</h2>
+    <p>On Linux, just paste this into the terminal. They install from FlatPark and update along with your other apps.</p>
+    <div class="code">
+        <pre id="commands">flatpak remote-add --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo
+flatpak remote-add --if-not-exists flatpark https://dl.flatpark.org/flatpark.flatpakrepo
+flatpak install flatpark io.github.frandavid100.leaf io.github.frandavid100.stem io.github.frandavid100.petal</pre>
+        <button type="button" id="copy" data-done="Copied">Copy</button>
+      </div>
+    <p>One at a time? Pick yours.</p>
     <div class="buttons"><a class="button main" href="https://frandavid100.github.io/leaf/#install">Get Leaf</a><a class="button main" href="stem.html#stem-get">Get Stem</a><a class="button main" href="petal.html#petal-get">Get Petal</a></div>
   </section>
 </main>
@@ -98,5 +105,6 @@
   <p>Posy is an independent project. One person designs and tests the apps, AI agents write much of the code, and the free engines by <a href="https://github.com/storytold">storytold</a> work behind the scenes.</p>
   <p>The documents in the screenshots are fictional examples.</p>
 </div></footer>
+<script src="copy.js"></script>
 </body>
 </html>

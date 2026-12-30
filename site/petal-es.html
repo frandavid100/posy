@@ -93,15 +93,30 @@
     <h2>Tu próxima idea empieza aquí.</h2>
     <p>Y las presentaciones de PowerPoint que ya tienes siguen aquí.</p>
     <div class="buttons">
-      <a class="button" href="https://github.com/frandavid100/petal/releases/download/v0.1.0-alpha.4/Petal-0.1.0-alpha.4-x86_64.flatpak">Para Linux</a>
+      <a class="button" href="https://dl.flatpark.org/io.github.frandavid100.petal.flatpakref">Para Linux</a>
       <a class="button" href="https://github.com/frandavid100/petal/releases/download/v0.1.0-alpha.3-windows.1/Petal-0.1.0-alpha.3-windows.1-x86_64-setup.exe">Para Windows</a>
       <a class="button" href="https://github.com/frandavid100/petal/releases/download/v0.1.0-alpha.3-macos.1/Petal-0.1.0-alpha.3-macos.1-arm64.dmg">Para Mac</a>
     </div>
-    <p class="note">La de Linux es un archivo Flatpak para descargar y abrir. En Linux y Windows hace falta un procesador Intel o AMD de 64 bits; en Mac, un chip de Apple y macOS 15 o posterior.</p>
+    <p class="note">En Linux, abre el archivo que se descarga con tu tienda de aplicaciones: Petal se instala desde FlatPark y se actualiza con tus demás apps.</p>
+    <p class="note">En Linux y Windows hace falta un procesador Intel o AMD de 64 bits; en Mac, un chip de Apple y macOS 15 o posterior.</p>
     <p class="note">Las versiones para Windows 10 y 11 y para Mac son experimentales. Solo han pasado pruebas automáticas: nadie las ha probado a mano todavía.</p>
+    <details>
+      <summary>¿Tu Mac no deja abrirlo?</summary>
+      <p class="note">Apple no ha revisado esta versión, y macOS puede bloquearla la primera vez. Si confías en la descarga, ve a Ajustes del Sistema, entra en Privacidad y seguridad y elige «Abrir igualmente».</p>
+    </details>
+    <details>
+      <summary>¿Prefieres el terminal?</summary>
+      <div class="code">
+        <pre id="commands">flatpak remote-add --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo
+flatpak remote-add --if-not-exists flatpark https://dl.flatpark.org/flatpark.flatpakrepo
+flatpak install flatpark io.github.frandavid100.petal</pre>
+        <button type="button" id="copy" data-done="Copiado">Copiar</button>
+      </div>
+    </details>
     <details>
       <summary>Otras formas de conseguirlo</summary>
       <ul class="box">
+          <li><a href="https://github.com/frandavid100/petal/releases/download/v0.1.0-alpha.4/Petal-0.1.0-alpha.4-x86_64.flatpak"><span><b>Linux, sin FlatPark</b><small>Un archivo Flatpak para descargar y abrir</small></span></a></li>
           <li><a href="https://github.com/frandavid100/petal/releases/download/v0.1.0-alpha.3-windows.1/Petal-0.1.0-alpha.3-windows.1-x86_64-portable.zip"><span><b>Windows, sin instalar nada</b><small>Un archivo ZIP: extráelo y abre bin\petal.exe</small></span></a></li>
           <li><a href="https://github.com/frandavid100/petal/releases"><span><b>Todas las versiones</b><small>Con las novedades de cada una</small></span></a></li>
       </ul>
@@ -109,5 +124,6 @@
   </section>
 </main>
 <footer><div class="wrap"><p>Petal es un proyecto independiente. Una persona lo diseña y lo prueba, agentes de IA escriben buena parte del código y el motor libre <a href="https://github.com/storytold/deckcraft">DeckCraft</a> trabaja entre bastidores.</p><p>La presentación de las capturas es un ejemplo ficticio, con dibujos propios.</p></div></footer>
+<script src="copy.js"></script>
 </body>
 </html>

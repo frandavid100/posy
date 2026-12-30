@@ -87,10 +87,17 @@
       <div class="figure art"><img src="images/yours-leaf.svg" width="640" height="530" alt="" loading="lazy"></div>
     </div>
   </section>
-  <section class="close">
+  <section class="close all" id="instalar">
     <div class="trio"><a href="https://frandavid100.github.io/leaf/es.html"><img src="images/leaf.svg" width="128" height="128" alt=""><span>Leaf</span></a><a href="stem-es.html"><img src="images/stem.svg" width="128" height="128" alt=""><span>Stem</span></a><a href="petal-es.html"><img src="images/petal.svg" width="128" height="128" alt=""><span>Petal</span></a></div>
-    <h2>Empieza por Leaf.</h2>
-    <p>Es la mayor de las tres. Stem y Petal también se pueden probar ya.</p>
+    <h2>Llévate las tres.</h2>
+    <p>En Linux basta con pegar esto en el terminal. Se instalan desde FlatPark y se actualizan con tus demás apps.</p>
+    <div class="code">
+        <pre id="commands">flatpak remote-add --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo
+flatpak remote-add --if-not-exists flatpark https://dl.flatpark.org/flatpark.flatpakrepo
+flatpak install flatpark io.github.frandavid100.leaf io.github.frandavid100.stem io.github.frandavid100.petal</pre>
+        <button type="button" id="copy" data-done="Copiado">Copiar</button>
+      </div>
+    <p>¿Mejor de una en una? Elige la tuya.</p>
     <div class="buttons"><a class="button main" href="https://frandavid100.github.io/leaf/es.html#install">Conseguir Leaf</a><a class="button main" href="stem-es.html#stem-conseguir">Conseguir Stem</a><a class="button main" href="petal-es.html#petal-conseguir">Conseguir Petal</a></div>
   </section>
 </main>
@@ -98,5 +105,6 @@
   <p>Posy es un proyecto independiente. Una persona diseña y prueba las apps, agentes de IA escriben buena parte del código y los motores libres de <a href="https://github.com/storytold">storytold</a> trabajan entre bastidores.</p>
   <p>Los documentos de las capturas son ejemplos ficticios.</p>
 </div></footer>
+<script src="copy.js"></script>
 </body>
 </html>
