@@ -232,38 +232,22 @@ footer p+p{margin-top:8px}
 .band .sent:empty{display:none}
 .bouquet{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 @media(prefers-reduced-motion:no-preference){.others img{transition:rotate .35s cubic-bezier(.3,1.8,.5,1),scale .35s cubic-bezier(.3,1.8,.5,1)}.others a:hover img{rotate:-5deg;scale:1.06}}
-/* The folder on the front page: each paper peeks, hides again and finally jumps out */
+/* The folder on the front page: the papers take turns. Each one peeks, ducks, jumps out,
+   and hides again while the next one comes out. Three turns make a full round. */
 .folder{display:block;width:100%;height:auto}
+.one{--in:200px;--peek:144px;--tilt:2.5deg;--turn:0}
+.two{--in:205px;--peek:146px;--tilt:-2deg;--turn:1}
+.three{--in:178px;--peek:122px;--tilt:3deg;--turn:2}
 @media(prefers-reduced-motion:no-preference){
-  .tease .sheet{animation:1.7s ease-in-out both paused}
-  .tease .one{animation-name:peek-one;animation-delay:.2s}
-  .tease .two{animation-name:peek-two;animation-duration:1.5s;animation-delay:1.4s}
-  .tease .three{animation-name:peek-three;animation-duration:2.2s;animation-delay:2.4s}
+  .tease .sheet{animation:turns 8.4s ease-in-out calc(var(--turn)*2.8s) infinite both paused}
   .play .sheet{animation-play-state:running}
 }
-@keyframes peek-one{
-  0%,56%,62%{transform:translateY(200px)}
-  16%{transform:translateY(146px) rotate(-2.5deg)}
-  32%,42%{transform:translateY(148px) rotate(2.5deg)}
-  84%{transform:translateY(-14px) rotate(-2deg)}
-  93%{transform:translateY(5px) rotate(1deg)}
-  100%{transform:none}
-}
-@keyframes peek-two{
-  0%,26%,36%{transform:translateY(205px)}
-  14%{transform:translateY(172px)}
-  50%,62%{transform:translateY(140px) rotate(2deg)}
-  70%{transform:translateY(160px) rotate(1deg)}
-  88%{transform:translateY(-14px) rotate(-1.5deg)}
-  95%{transform:translateY(4px)}
-  100%{transform:none}
-}
-@keyframes peek-three{
-  0%,34%,46%,64%,72%{transform:translateY(178px)}
-  12%{transform:translateY(128px) rotate(3deg)}
-  24%{transform:translateY(130px) rotate(-3deg)}
-  54%{transform:translateY(112px) rotate(2deg)}
-  88%{transform:translateY(-16px) rotate(-3deg)}
-  95%{transform:translateY(5px) rotate(1deg)}
-  100%{transform:none}
+@keyframes turns{
+  0%,11%,12%,49%,100%{transform:translateY(var(--in))}
+  4%{transform:translateY(var(--peek)) rotate(calc(var(--tilt)*-1))}
+  8%{transform:translateY(var(--peek)) rotate(var(--tilt))}
+  15.5%{transform:translateY(-14px) rotate(calc(var(--tilt)*-.8))}
+  17.5%{transform:translateY(5px) rotate(calc(var(--tilt)*.4))}
+  19%,43%{transform:none}
+  45%{transform:translateY(-9px) rotate(calc(var(--tilt)*.5))}
 }

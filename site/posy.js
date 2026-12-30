@@ -137,14 +137,14 @@
     bouquet.addEventListener("pointerover", (event) => { if (event.pointerType === "mouse") swing(event); });
   }
 
-  // The papers wait inside the folder, and peek out one by one when it comes into view.
-  // Without this script, or with less movement, they are simply there.
+  // The papers take turns to come out of the folder while it is in view.
+  // Without this script, or with less movement, the three are simply there.
   function tease(folder) {
     folder.classList.add("tease");
     new IntersectionObserver(([entry]) => {
-      if (entry.intersectionRatio >= 0.6) folder.classList.add("play");
-      else if (!entry.isIntersecting) folder.classList.remove("play"); // ready for the next visit
-    }, { threshold: [0, 0.6] }).observe(folder);
+      if (entry.intersectionRatio >= 0.4) folder.classList.add("play");
+      else if (!entry.isIntersecting) folder.classList.remove("play");
+    }, { threshold: [0, 0.4] }).observe(folder);
   }
 
   // Going from the front page to an app: its band, icon and screenshot become the top of its page, and back.
