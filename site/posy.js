@@ -10,8 +10,30 @@
     : /mac/i.test(platform + ua) ? (navigator.maxTouchPoints > 1 ? "" : "mac")
     : /Linux/.test(platform + ua) && !/aarch64|armv/.test(ua) ? "linux" : "";
   if (os) root.dataset.os = os;
+  const handheld = /Android|iPhone|iPad|iPod/.test(ua) || navigator.userAgentData?.mobile || (/Mac/.test(ua) && navigator.maxTouchPoints > 1);
+
+  // The apps are for computers, so on a phone the button sends the link there instead.
+  function sendAlong(button) {
+    const url = new URL(button.dataset.page, location.href).href, app = button.closest(".band").querySelector(".icon + h2 span").textContent.replace(",", "");
+    const status = button.closest(".band").querySelector(".sent");
+    button.textContent = button.dataset.send;
+    button.ariaLabel = `${button.dataset.send}: ${app}`;
+    button.role = "button";
+    button.addEventListener("click", async (event) => {
+      event.preventDefault();
+      if (navigator.share) {
+        try { return await navigator.share({ title: app, url }); }
+        catch (error) { if (error.name === "AbortError") return; }
+      }
+      try {
+        await navigator.clipboard.writeText(url);
+        status.textContent = status.dataset.copied;
+      } catch { status.textContent = url; } // at least it can be copied by hand
+    });
+  }
 
   function install() {
+    if (handheld) for (const button of document.querySelectorAll("a[data-send]")) sendAlong(button);
     if (!os) return;
     // Where an app has nothing for this system yet, the button keeps leading to its download section.
     for (const link of document.querySelectorAll("a[data-linux]")) if (link.dataset[os]) link.href = link.dataset[os];
@@ -101,16 +123,34 @@
     for (const bouquet of document.querySelectorAll(".bouquet")) rest.observe(bouquet);
   }
 
+  // Touch a flower or a leaf and it swings, on top of its own gentle sway.
+  function touchable(bouquet) {
+    const swing = (event) => {
+      const plant = event.target.closest(".grow");
+      if (!plant || calm.matches || plant.swinging) return;
+      const box = plant.getBoundingClientRect(), way = event.clientX < box.left + box.width / 2 ? 1 : -1;
+      plant.swinging = true;
+      plant.animate({ rotate: [0, 9, -6, 3.5, -1.5, 0].map((turn) => `${turn * way}deg`) }, { duration: 1300, easing: "ease-in-out" })
+        .finished.finally(() => { plant.swinging = false; });
+    };
+    bouquet.addEventListener("pointerdown", swing);
+    bouquet.addEventListener("pointerover", (event) => { if (event.pointerType === "mouse") swing(event); });
+  }
+
   // Going from the front page to an app: its band, icon and screenshot become the top of its page, and back.
+  // The invitations at the end of each page do the same.
   const front = { icon: ".icon", words: ".feature > div:not(.figure)", shot: ".shot" };
   const inside = { field: ".sky", icon: ".icon", "words-app": ".intro", shot: ".shot", bar: "nav" };
+  const card = { icon: "img", words: "span" };
+  const visible = (element) => { const box = element?.getBoundingClientRect(); return box && box.bottom > 0 && box.top < innerHeight; };
   function name(view, app) {
     const suite = view.classList.contains("suite");
-    const scope = view.querySelector(suite ? `#${app}, #${app}-en` : ".hero");
+    const invitation = view.querySelector(`.others [data-app=${app}]`), invited = visible(invitation);
+    const scope = invited ? invitation : view.querySelector(suite ? `#${app}, #${app}-en` : ".hero");
     const box = scope?.getBoundingClientRect();
     if (!box || box.bottom < 0 || box.top > innerHeight) return () => {};
-    const named = suite ? [[scope, "field"]] : [];
-    for (const [key, selector] of Object.entries(suite ? front : inside)) named.push([scope.querySelector(selector), key]);
+    const named = suite || invited ? [[scope, "field"]] : [];
+    for (const [key, selector] of Object.entries(invited ? card : suite ? front : inside)) named.push([scope.querySelector(selector), key]);
     for (const figure of scope.querySelectorAll(".clip.on")) figure.classList.remove("on"); // the still picture travels
     for (const [element, key] of named) element.style.viewTransitionName = key;
     return () => named.forEach(([element]) => { element.style.viewTransitionName = ""; });
@@ -122,7 +162,7 @@
   addEventListener("click", (event) => { clicked = event.target.closest?.("a[href]")?.href || ""; });
   addEventListener("pageswap", (event) => {
     if (!event.viewTransition) return;
-    const app = here() || appOf((event.activation?.entry?.url || clicked).split("#")[0]);
+    const app = appOf((event.activation?.entry?.url || clicked).split("#")[0]) || here();
     if (app) event.viewTransition.finished.finally(name(document.body, app));
     try { sessionStorage.from = here() || ""; } catch {}
   });
@@ -130,10 +170,10 @@
     if (!event.viewTransition) return;
     let from = "";
     try { from = sessionStorage.from; } catch {}
-    const app = here() || from;
+    const app = from || here();
     if (!app) return;
     const clear = name(document.body, app);
     event.viewTransition.finished.finally(clear);
   });
-  addEventListener("DOMContentLoaded", () => { install(); clips(); });
+  addEventListener("DOMContentLoaded", () => { install(); clips(); document.querySelectorAll(".bouquet").forEach(touchable); });
 })();

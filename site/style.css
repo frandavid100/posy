@@ -221,3 +221,14 @@ footer p+p{margin-top:8px}
 .get .box+.code{margin-top:12px}
 .get .code+.note{margin-top:14px}
 .intro .systems{margin-top:10px}
+/* At the end of each app page, the other two */
+.others{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:16px;padding-top:clamp(28px,4vw,48px)}
+.others a{display:flex;align-items:center;gap:18px;padding:20px 24px;border-radius:22px;color:#fff;text-decoration:none;font-size:18px;line-height:1.35}
+.others img{width:72px;flex:none}
+.others b{display:block;font-size:20px}
+.others a:hover span span{text-decoration:underline;text-underline-offset:4px}
+.to-leaf{background:light-dark(#1c71d8,#174a8c)}.to-stem{background:light-dark(#1b7f53,#145c3c)}.to-petal{background:light-dark(#c64600,#8a3200)}
+.band .sent{font-size:16px;margin-top:16px;overflow-wrap:anywhere}
+.band .sent:empty{display:none}
+.bouquet{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+@media(prefers-reduced-motion:no-preference){.others img{transition:rotate .35s cubic-bezier(.3,1.8,.5,1),scale .35s cubic-bezier(.3,1.8,.5,1)}.others a:hover img{rotate:-5deg;scale:1.06}}
