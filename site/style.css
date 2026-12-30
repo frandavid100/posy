@@ -216,3 +216,5 @@ footer p+p{margin-top:8px}
 @media(max-width:520px){.clip button{width:36px;height:36px;scale:1}}
 .word .feature .proof{margin-top:24px;padding-top:20px;border-top:1px solid #ffffff4d;font-size:17px}
 .proof a{color:#fff;font-weight:600;white-space:nowrap}
+.sea .fine{margin-top:18px;font-size:17px;line-height:1.55}
+.sea .fine a{color:inherit}
