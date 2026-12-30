@@ -15,7 +15,33 @@
     if (!os) return;
     // Where an app has nothing for this system yet, the button keeps leading to its download section.
     for (const link of document.querySelectorAll("a[data-linux]")) if (link.dataset[os]) link.href = link.dataset[os];
+    for (const button of document.querySelectorAll("[data-next]")) installAll(button);
     if (os === "linux") for (const text of document.querySelectorAll(".state")) text.hidden = false;
+  }
+
+  // One button for all the apps. Browsers open one store page, or start one download, for each click,
+  // so every click takes care of one app and leaves the next one ready.
+  function installAll(button) {
+    const page = button.closest(".suite"), first = button.textContent;
+    const apps = [...page.querySelectorAll(".band a[data-linux]")].filter((link) => link.dataset[os])
+      .map((link) => ({ link: link.dataset[os], id: link.closest(".band").id.split("-")[0] }));
+    let turn = 0;
+    const show = () => {
+      const { link, id } = apps[turn];
+      button.href = link;
+      button.textContent = turn ? button.dataset.next + id[0].toUpperCase() + id.slice(1) : first;
+    };
+    button.addEventListener("click", () => {
+      const icons = page.querySelector(".trio");
+      if (!turn) for (const icon of icons.children) icon.classList.remove("done");
+      icons.querySelector(`[data-app=${apps[turn].id}]`).classList.add("done");
+      turn = (turn + 1) % apps.length;
+      setTimeout(show); // once the browser has followed the link
+    });
+    show();
+    button.parentNode.hidden = false;
+    const hint = page.querySelector(".hint");
+    hint.textContent = hint.dataset[os];
   }
 
   // Short clips over the screenshots: each plays once when it comes into view, and stops on its last frame.

@@ -73,15 +73,6 @@
       <div class="figure"><img class="shot" src="images/petal-main.png" width="1074" height="890" alt="Una presentación sobre jardines y abejas en Petal" loading="lazy"></div>
     </div>
   </section>
-  <section>
-    <div class="wrap feature">
-      <div>
-        <h2><span>Aprende una.</span> <span>Ya sabes las tres.</span></h2>
-        <p>Lo justo, a la vista, y las herramientas siempre en el mismo sitio.</p>
-      </div>
-      <div class="figure art"><img src="images/family.png" width="1280" height="1060" alt="Las barras de herramientas de Leaf, Stem y Petal, una debajo de otra" loading="lazy"></div>
-    </div>
-  </section>
   <section class="sea">
     <div class="wrap feature flip">
       <div>
@@ -92,17 +83,20 @@
     </div>
   </section>
   <section class="close all" id="instalar">
-    <div class="trio"><a href="https://frandavid100.github.io/leaf/es.html"><img src="images/leaf.svg" width="128" height="128" alt=""><span>Leaf</span></a><a href="stem-es.html"><img src="images/stem.svg" width="128" height="128" alt=""><span>Stem</span></a><a href="petal-es.html"><img src="images/petal.svg" width="128" height="128" alt=""><span>Petal</span></a></div>
-    <h2>Llévate las tres.</h2>
-    <div class="linux"><p>En Linux basta con pegar esto en el terminal. Se instalan desde FlatPark y se actualizan con tus demás apps.</p>
-    <div class="code">
+    <div class="trio"><a href="https://frandavid100.github.io/leaf/es.html" data-app="leaf"><img src="images/leaf.svg" width="128" height="128" alt=""><span>Leaf</span></a><a href="stem-es.html" data-app="stem"><img src="images/stem.svg" width="128" height="128" alt=""><span>Stem</span></a><a href="petal-es.html" data-app="petal"><img src="images/petal.svg" width="128" height="128" alt=""><span>Petal</span></a></div>
+    <h2><span>Aprende una.</span> <span>Ya sabes las tres.</span></h2>
+    <p>Lo justo, a la vista, y las herramientas siempre en el mismo sitio.</p>
+    <div class="buttons" hidden><a class="button main" id="todas" href="#instalar" aria-live="polite" data-next="Ahora, ">Instálalas</a></div>
+    <p class="hint" data-linux="Se abren una a una en tu tienda de aplicaciones." data-windows="Se descargan una a una. Stem todavía no está para tu sistema." data-mac="Se descargan una a una. Stem todavía no está para tu sistema.">Se instalan en el ordenador. Pulsa una para saber más.</p>
+    <details class="linux">
+      <summary>¿Prefieres el terminal?</summary>
+      <div class="code">
         <pre id="commands">flatpak remote-add --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo
 flatpak remote-add --if-not-exists flatpark https://dl.flatpark.org/flatpark.flatpakrepo
 flatpak install flatpark io.github.frandavid100.leaf io.github.frandavid100.stem io.github.frandavid100.petal</pre>
         <button type="button" id="copy" data-done="Copiado">Copiar</button>
       </div>
-    <p>¿Mejor de una en una? Elige la tuya.</p></div>
-    <div class="buttons"><a class="button main" href="https://frandavid100.github.io/leaf/es.html#install">Conseguir Leaf</a><a class="button main" href="stem-es.html#stem-conseguir">Conseguir Stem</a><a class="button main" href="petal-es.html#petal-conseguir">Conseguir Petal</a></div>
+    </details>
   </section>
 </main>
 <footer><div class="wrap">
