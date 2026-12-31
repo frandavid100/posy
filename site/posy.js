@@ -226,11 +226,15 @@
     addEventListener("click", (event) => {
       try {
         const href = event.target.closest?.(".band .buttons a, #todas, .get a, .state a")?.href || "";
-        const app = /frandavid100[./](leaf|stem|petal)/.exec(href)?.[1];
-        const system = /windows/i.test(href) ? "windows" : /macos/i.test(href) ? "mac" : /flatpak|UBUNTU|appimage/i.test(href) ? "linux" : "";
+        const store = /9NKRB194FR16/i.test(href); // Leaf in the Microsoft Store
+        const app = store ? "leaf" : /frandavid100[./](leaf|stem|petal)/.exec(href)?.[1];
+        const system = store || /windows/i.test(href) ? "windows" : /macos/i.test(href) ? "mac" : /flatpak|UBUNTU|appimage/i.test(href) ? "linux" : "";
         if (app && system) window.goatcounter.count?.({ path: `install-${app}-${system}`, title: `Install ${app} on ${system}`, event: true });
       } catch {} // counting must never get in the way of a download
     }, true);
   }
-  addEventListener("DOMContentLoaded", () => { install(); clips(); document.querySelectorAll(".bouquet").forEach(touchable); document.querySelectorAll(".folder").forEach(tease); });
+  addEventListener("DOMContentLoaded", () => {
+    // On Windows 10 and 11, straight to the store's own installer; it runs nowhere else
+    if (/Windows NT 1\d/.test(navigator.userAgent)) document.querySelectorAll("a[data-installer]").forEach((a) => { a.href = a.dataset.installer; });
+    install(); clips(); document.querySelectorAll(".bouquet").forEach(touchable); document.querySelectorAll(".folder").forEach(tease); });
 })();
