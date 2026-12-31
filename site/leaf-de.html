@@ -22,7 +22,7 @@
 <link rel="alternate" hreflang="de" href="https://frandavid100.github.io/posy/leaf-de.html">
 <link rel="alternate" hreflang="x-default" href="https://frandavid100.github.io/posy/leaf.html">
 <link rel="icon" href="images/leaf.svg" type="image/svg+xml">
-<link rel="stylesheet" href="style.css?v=1d48962a">
+<link rel="stylesheet" href="style.css?v=c6f6598a">
 <script src="posy.js?v=53b60bc3"></script>
 </head>
 <body class="app-leaf">
@@ -137,7 +137,7 @@
     <h3>So kannst du helfen</h3>
     <ul class="box">
       <li><a href="https://hosted.weblate.org/projects/leaf/application/"><span><b>Leaf übersetzen</b><small>Programmieren musst du dafür nicht können</small></span></a></li>
-      <li><a href="https://github.com/frandavid100/leaf/issues/new/choose"><span><b>Sagen, was nicht geklappt hat</b><small>Oder was dir fehlt</small></span></a></li>
+      <li><a href="https://github.com/frandavid100/leaf/issues/new/choose"><span><b>Fehler melden</b><small>Oder was dir fehlt</small></span></a></li>
       <li><a href="https://github.com/frandavid100/leaf"><span><b>Code ansehen</b><small>Unter der GPL 3.0 oder neuer</small></span></a></li>
     </ul>
   </dialog>
@@ -183,11 +183,24 @@ flatpak install --user flatpark io.github.frandavid100.leaf</pre>
     <a href="stem-de.html" class="to-stem" data-app="stem"><img src="images/stem.svg" width="128" height="128" alt=""><span><b>Rechnest du auch?</b> <span>Stem kennenlernen</span></span></a>
     <a href="petal-de.html" class="to-petal" data-app="petal"><img src="images/petal.svg" width="128" height="128" alt=""><span><b>Präsentierst du auch?</b> <span>Petal kennenlernen</span></span></a>
   </section>
+  <dialog id="more-made" class="detail" aria-labelledby="more-made-title">
+    <form method="dialog"><button aria-label="Schließen">×</button></form>
+    <h2 id="more-made-title">So entsteht Leaf</h2>
+    <p>Eine Person gestaltet und testet Leaf, und KI-Agenten schreiben einen großen Teil des Codes.</p>
+    <p><a href="https://github.com/storytold/wordcraft">WordCraft</a> ist die Engine. Diese freie Software anderer Leute öffnet, zeichnet und speichert die Dokumente.</p>
+    <p>Es ist ein unabhängiges Projekt ohne Verbindung zu Microsoft. <a href="https://github.com/frandavid100/leaf/blob/main/docs/AI_ASSISTANCE.md">Mehr Details (auf Englisch)</a>.</p>
+  </dialog>
+  <dialog id="more-privacy" class="detail" aria-labelledby="more-privacy-title">
+    <form method="dialog"><button aria-label="Schließen">×</button></form>
+    <h2 id="more-privacy-title">Datenschutz</h2>
+    <h3>Auf dieser Website</h3>
+    <p>Wir zählen die Besuche mit <a href="https://www.goatcounter.com">GoatCounter</a>, ohne Cookies und ohne Tracking. So wissen wir, wie viele Leute kommen und welche Installations-Buttons sie drücken, aber nicht, wer sie sind.</p>
+    <h3>In Leaf</h3>
+    <p>Leaf sammelt und sendet keine persönlichen Daten, und du musst dich nicht anmelden. <a href="https://github.com/frandavid100/leaf/blob/main/docs/PRIVACY.md">Datenschutzerklärung lesen (auf Englisch)</a>.</p>
+  </dialog>
 </main>
 <footer><div class="wrap">
-  <p>Leaf ist ein unabhängiges Projekt. <a href="https://github.com/frandavid100/leaf/blob/main/LICENSE">GPL 3.0 oder neuer</a>.</p>
-  <p>Eine Person gestaltet und testet Leaf, KI-Agenten schreiben einen großen Teil des Codes, und die freie Engine <a href="https://github.com/storytold/wordcraft">WordCraft</a> arbeitet hinter den Kulissen. <a href="https://github.com/frandavid100/leaf/blob/main/docs/AI_ASSISTANCE.md">So entsteht Leaf</a>. <a href="https://github.com/frandavid100/leaf#more-than-a-blank-page">Alles, was es kann</a>. <a href="https://github.com/frandavid100/leaf/releases">Neuerungen ansehen</a>.</p>
-  <p>Diese Website zählt Besuche mit <a href="https://www.goatcounter.com">GoatCounter</a>, ohne Cookies und ohne Tracking.</p>
+  <ul><li><a class="more" href="#more-made" aria-haspopup="dialog">So entsteht es</a></li><li><a href="https://github.com/frandavid100/leaf#more-than-a-blank-page">Alles, was es kann</a></li><li><a href="https://github.com/frandavid100/leaf/releases">Neuerungen</a></li><li><a href="https://github.com/frandavid100/leaf/blob/main/LICENSE">Code und Lizenz</a></li><li><a class="more" href="#more-privacy" aria-haspopup="dialog">Datenschutz</a></li></ul>
 </div></footer>
 <script src="copy.js?v=b21a6fe7"></script>
 </body>

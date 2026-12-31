@@ -290,3 +290,5 @@ footer p+p{margin-top:8px}
 .detail[data-closing]{animation:detail-out .18s ease-in forwards}.detail[data-closing]::backdrop{animation:shade-out .18s ease-in forwards}}
 @keyframes detail-in{from{opacity:0;transform:translateY(16px)}}@keyframes detail-out{to{opacity:0;transform:translateY(10px)}}
 @keyframes shade-in{from{opacity:0}}@keyframes shade-out{to{opacity:0}}
+footer ul{display:flex;flex-wrap:wrap;gap:6px 22px;list-style:none;margin-top:14px;padding:0}footer .more{white-space:normal}
+.app-stem .sage{background:light-dark(#fbf0c9,#38321a)}.app-petal .sage{background:light-dark(#dcefe0,#1b3327)}

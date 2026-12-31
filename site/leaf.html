@@ -22,7 +22,7 @@
 <link rel="alternate" hreflang="de" href="https://frandavid100.github.io/posy/leaf-de.html">
 <link rel="alternate" hreflang="x-default" href="https://frandavid100.github.io/posy/leaf.html">
 <link rel="icon" href="images/leaf.svg" type="image/svg+xml">
-<link rel="stylesheet" href="style.css?v=1d48962a">
+<link rel="stylesheet" href="style.css?v=c6f6598a">
 <script src="posy.js?v=53b60bc3"></script>
 </head>
 <body class="app-leaf">
@@ -183,11 +183,24 @@ flatpak install --user flatpark io.github.frandavid100.leaf</pre>
     <a href="stem.html" class="to-stem" data-app="stem"><img src="images/stem.svg" width="128" height="128" alt=""><span><b>Numbers to work out too?</b> <span>Meet Stem</span></span></a>
     <a href="petal.html" class="to-petal" data-app="petal"><img src="images/petal.svg" width="128" height="128" alt=""><span><b>Something to present too?</b> <span>Meet Petal</span></span></a>
   </section>
+  <dialog id="more-made" class="detail" aria-labelledby="more-made-title">
+    <form method="dialog"><button aria-label="Close">×</button></form>
+    <h2 id="more-made-title">How Leaf is made</h2>
+    <p>One person designs and tests Leaf, and AI agents write much of the code.</p>
+    <p><a href="https://github.com/storytold/wordcraft">WordCraft</a> is the engine: the free software, made by other people, that opens, draws and saves the documents.</p>
+    <p>It’s an independent project, not connected with Microsoft. <a href="https://github.com/frandavid100/leaf/blob/main/docs/AI_ASSISTANCE.md">See more details</a>.</p>
+  </dialog>
+  <dialog id="more-privacy" class="detail" aria-labelledby="more-privacy-title">
+    <form method="dialog"><button aria-label="Close">×</button></form>
+    <h2 id="more-privacy-title">Privacy</h2>
+    <h3>On this website</h3>
+    <p>We count visits with <a href="https://www.goatcounter.com">GoatCounter</a>, without cookies or tracking. That tells us how many people come and which install buttons they press, but not who they are.</p>
+    <h3>In Leaf</h3>
+    <p>Leaf doesn’t collect or send personal data, and there’s no sign-up. <a href="https://github.com/frandavid100/leaf/blob/main/docs/PRIVACY.md">Read the privacy policy</a>.</p>
+  </dialog>
 </main>
 <footer><div class="wrap">
-  <p>Leaf is an independent project. <a href="https://github.com/frandavid100/leaf/blob/main/LICENSE">GPL 3.0 or later</a>.</p>
-  <p>One person designs and tests Leaf, AI agents write much of the code, and the free <a href="https://github.com/storytold/wordcraft">WordCraft</a> engine works behind the scenes. <a href="https://github.com/frandavid100/leaf/blob/main/docs/AI_ASSISTANCE.md">How Leaf is made</a>. <a href="https://github.com/frandavid100/leaf#more-than-a-blank-page">See everything it does</a>. <a href="https://github.com/frandavid100/leaf/releases">See what’s new</a>.</p>
-  <p>This website counts visits with <a href="https://www.goatcounter.com">GoatCounter</a>, without cookies or tracking.</p>
+  <ul><li><a class="more" href="#more-made" aria-haspopup="dialog">How it’s made</a></li><li><a href="https://github.com/frandavid100/leaf#more-than-a-blank-page">Everything it does</a></li><li><a href="https://github.com/frandavid100/leaf/releases">What’s new</a></li><li><a href="https://github.com/frandavid100/leaf/blob/main/LICENSE">Code and licence</a></li><li><a class="more" href="#more-privacy" aria-haspopup="dialog">Privacy</a></li></ul>
 </div></footer>
 <script src="copy.js?v=b21a6fe7"></script>
 </body>
