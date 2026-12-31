@@ -238,3 +238,23 @@
     if (/Windows NT 1\d/.test(navigator.userAgent)) document.querySelectorAll("a[data-installer]").forEach((a) => { a.href = a.dataset.installer; });
     install(); clips(); document.querySelectorAll(".bouquet").forEach(touchable); document.querySelectorAll(".folder").forEach(tease); });
 })();
+
+// "Learn more" opens a window inside the page; the Back button closes it
+addEventListener("DOMContentLoaded", () => {
+  let ours = false;
+  const sync = () => {
+    const target = document.getElementById(location.hash.slice(1));
+    const wanted = target?.matches("dialog.detail") ? target : null;
+    document.querySelectorAll("dialog.detail[open]").forEach((d) => { if (d !== wanted) d.close(); });
+    if (wanted && !wanted.open) { wanted.showModal(); wanted.scrollTop = 0; }
+  };
+  document.querySelectorAll("a.more").forEach((a) => a.addEventListener("click", () => { ours = true; }));
+  document.querySelectorAll("dialog.detail").forEach((d) => {
+    d.addEventListener("click", (event) => { if (event.target === d) d.close(); });
+    d.addEventListener("close", () => {
+      if (location.hash === "#" + d.id) { if (ours) history.back(); else history.replaceState(null, "", location.pathname + location.search); }
+      ours = false;
+    });
+  });
+  addEventListener("hashchange", sync); sync();
+});
