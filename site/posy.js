@@ -242,22 +242,35 @@
 // "Learn more" opens a window inside the page; the Back button closes it
 addEventListener("DOMContentLoaded", () => {
   let ours = false;
+  // Closes softly: the window fades first, and only then goes away
+  const shut = (d) => {
+    if (!d.open || d.dataset.closing) return;
+    const end = () => { clearTimeout(+d.dataset.closing); delete d.dataset.closing; d.close(); };
+    if (matchMedia("(prefers-reduced-motion:reduce)").matches) return d.close();
+    d.dataset.closing = setTimeout(end, 180);
+  };
+  const show = (d) => {
+    if (d.dataset.closing) { clearTimeout(+d.dataset.closing); delete d.dataset.closing; }
+    if (!d.open) d.showModal();
+  };
   const sync = () => {
     const target = document.getElementById(location.hash.slice(1));
     const wanted = target?.matches("dialog.detail") ? target : null;
-    document.querySelectorAll("dialog.detail[open]").forEach((d) => { if (d !== wanted) d.close(); });
-    if (wanted && !wanted.open) { wanted.showModal(); wanted.scrollTop = 0; }
+    document.querySelectorAll("dialog.detail[open]").forEach((d) => { if (d !== wanted) shut(d); });
+    if (wanted && (!wanted.open || wanted.dataset.closing)) { show(wanted); wanted.scrollTop = 0; }
   };
   document.querySelectorAll("a.more").forEach((a) => a.addEventListener("click", () => { ours = true; }));
   // The Mac download may be blocked at first, so its help comes up by itself
   const mac = document.getElementById("help-mac");
   if (mac) document.querySelector('.get a[href$=".dmg"]')?.addEventListener("click", () => setTimeout(() => {
     const d = mac.closest("dialog");
-    if (!d.open) d.showModal();
+    show(d);
     mac.scrollIntoView();
   }, 300));
   document.querySelectorAll("dialog.detail").forEach((d) => {
-    d.addEventListener("click", (event) => { if (event.target === d) d.close(); });
+    d.addEventListener("click", (event) => { if (event.target === d) shut(d); });
+    d.addEventListener("cancel", (event) => { event.preventDefault(); shut(d); });
+    d.querySelector("form").addEventListener("submit", (event) => { event.preventDefault(); shut(d); });
     d.addEventListener("close", () => {
       if (location.hash === "#" + d.id) { if (ours) history.back(); else history.replaceState(null, "", location.pathname + location.search); }
       ours = false;

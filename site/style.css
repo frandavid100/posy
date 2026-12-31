@@ -285,3 +285,8 @@ footer p+p{margin-top:8px}
 @media(max-width:520px){.chart{width:auto;aspect-ratio:auto;min-height:290px;margin-inline:-6px}}
 @media(min-width:521px){.bench{padding-block:2.4%}}
 .close:not(.get) p a,.get>p a{color:inherit}.detail .code{background:var(--paper)}.detail .code pre{font-size:13.5px}#help-mac{scroll-margin-top:20px}
+@media(prefers-reduced-motion:no-preference){
+.detail[open]{animation:detail-in .24s cubic-bezier(.2,.7,.3,1)}.detail[open]::backdrop{animation:shade-in .24s ease-out}
+.detail[data-closing]{animation:detail-out .18s ease-in forwards}.detail[data-closing]::backdrop{animation:shade-out .18s ease-in forwards}}
+@keyframes detail-in{from{opacity:0;transform:translateY(16px)}}@keyframes detail-out{to{opacity:0;transform:translateY(10px)}}
+@keyframes shade-in{from{opacity:0}}@keyframes shade-out{to{opacity:0}}
