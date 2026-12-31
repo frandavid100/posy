@@ -225,7 +225,7 @@
     // Which app is being installed, and on what: install-leaf-linux
     addEventListener("click", (event) => {
       try {
-        const href = event.target.closest?.(".band .buttons a, #todas, .get a, .state a")?.href || "";
+        const href = event.target.closest?.(".band .buttons a, #todas, .get a, .state a, .detail a")?.href || "";
         const store = /9NKRB194FR16/i.test(href); // Leaf in the Microsoft Store
         const app = store ? "leaf" : /frandavid100[./](leaf|stem|petal)/.exec(href)?.[1];
         const system = store || /windows/i.test(href) ? "windows" : /macos/i.test(href) ? "mac" : /flatpak|UBUNTU|appimage/i.test(href) ? "linux" : "";
@@ -249,6 +249,13 @@ addEventListener("DOMContentLoaded", () => {
     if (wanted && !wanted.open) { wanted.showModal(); wanted.scrollTop = 0; }
   };
   document.querySelectorAll("a.more").forEach((a) => a.addEventListener("click", () => { ours = true; }));
+  // The Mac download may be blocked at first, so its help comes up by itself
+  const mac = document.getElementById("help-mac");
+  if (mac) document.querySelector('.get a[href$=".dmg"]')?.addEventListener("click", () => setTimeout(() => {
+    const d = mac.closest("dialog");
+    if (!d.open) d.showModal();
+    mac.scrollIntoView();
+  }, 300));
   document.querySelectorAll("dialog.detail").forEach((d) => {
     d.addEventListener("click", (event) => { if (event.target === d) d.close(); });
     d.addEventListener("close", () => {

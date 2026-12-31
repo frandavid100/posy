@@ -284,3 +284,4 @@ footer p+p{margin-top:8px}
 .chart i{grid-column:1/-1;height:clamp(18px,2.1vw,30px);border-radius:6px;background:light-dark(#c0bfbc,#6a6a70)}.chart .ours i{background:light-dark(#3584e4,#62a0ea)}
 @media(max-width:520px){.chart{width:auto;aspect-ratio:auto;min-height:290px;margin-inline:-6px}}
 @media(min-width:521px){.bench{padding-block:2.4%}}
+.close:not(.get) p a,.get>p a{color:inherit}.detail .code{background:var(--paper)}.detail .code pre{font-size:13.5px}#help-mac{scroll-margin-top:20px}

@@ -22,8 +22,8 @@
 <link rel="alternate" hreflang="de" href="https://frandavid100.github.io/posy/leaf-de.html">
 <link rel="alternate" hreflang="x-default" href="https://frandavid100.github.io/posy/leaf.html">
 <link rel="icon" href="images/leaf.svg" type="image/svg+xml">
-<link rel="stylesheet" href="style.css?v=a559160c">
-<script src="posy.js?v=e5f0472a"></script>
+<link rel="stylesheet" href="style.css?v=514c76aa">
+<script src="posy.js?v=52fc0012"></script>
 </head>
 <body class="app-leaf">
 <header class="hero">
@@ -34,28 +34,22 @@
   <div class="wrap">
     <nav>
       <a class="name" href="leaf.html">Leaf</a>
-      <a class="far" href="#leaf-why">Why Leaf</a>
-      <a class="far" href="#leaf-project">Take part</a>
-      <a class="far" href="#leaf-get">Get Leaf</a>
       <a href="index.html#leaf">The whole family</a>
       <details class="langs"><summary aria-label="Language: English">EN</summary><ul><li><a href="leaf.html" hreflang="en" lang="en" aria-current=page>English</a></li><li><a href="leaf-es.html" hreflang="es" lang="es">Español</a></li><li><a href="leaf-de.html" hreflang="de" lang="de">Deutsch</a></li></ul></details>
     </nav>
     <div class="intro">
       <img class="icon" src="images/leaf.svg" width="128" height="128" alt="">
       <h1><span>Enjoy the writing.</span> <span>Be proud of the result.</span></h1>
-      <p>Clean, simple and compatible with Word.</p>
-      <p class="note systems">Available for Linux, Windows and Mac.</p>
+      <p>Clean, free and compatible with Word, on Linux, Windows and Mac.</p>
       <div class="buttons">
         <a class="button" href="#leaf-get">Get Leaf</a>
-        <a class="button quiet" href="#leaf-why">See why you’ll like it</a>
       </div>
-      <p class="note">Free. Still an early version.</p>
     </div>
     <div class="clip figure hero-shot"><img class="shot" src="images/leaf/en/main.webp" width="1074" height="890" alt="A guide open in Leaf, with a heron and two dragonflies on its cover and a preview of each page beside it"><video class="win" data-src="images/en/leaf-main.mp4" muted playsinline preload="none" aria-hidden="true" tabindex="-1"></video><button type="button" hidden data-play="See it in motion" data-pause="Pause" aria-label="See it in motion"></button></div>
   </div>
 </header>
 <main>
-  <section class="word" id="leaf-why">
+  <section id="leaf-why">
     <div class="wrap feature flip">
       <div>
         <h2><span>Someone sent you a Word file?</span></h2>
@@ -64,7 +58,7 @@
       <div class="figure review"><img class="shot" src="images/leaf/en/review.webp" width="1074" height="890" alt="A comment and two writing suggestions beside the text of the guide" loading="lazy"></div>
     </div>
   </section>
-  <section>
+  <section class="sea">
     <div class="wrap feature">
       <div>
         <h2><span>Open. Write. That’s it.</span></h2>
@@ -82,7 +76,7 @@
       <div class="figure bench"><div class="chart"><h3>Average memory each app uses</h3><dl><div class=ours><dt>Leaf</dt><dd>229 MiB</dd><i style="width:32.6%"></i></div><div><dt>LibreOffice Writer</dt><dd>357 MiB</dd><i style="width:50.9%"></i></div><div><dt>WordCraft</dt><dd>496 MiB</dd><i style="width:70.7%"></i></div><div><dt>OnlyOffice</dt><dd>702 MiB</dd><i style="width:100.0%"></i></div></dl></div></div>
     </div>
   </section>
-  <section class="sea" id="leaf-project">
+  <section id="leaf-project">
     <div class="wrap feature">
       <div>
         <h2><span>It asks for nothing in return.</span></h2>
@@ -147,46 +141,43 @@
       <li><a href="https://github.com/frandavid100/leaf"><span><b>See the code</b><small>Under the GPL 3.0 or later</small></span></a></li>
     </ul>
   </dialog>
-  <section class="close">
-    <h2>Young and eager.</h2>
-    <p>Leaf is a beta: work on copies, and expect the odd complicated Word document to look a little different. Tell us what goes wrong and we’ll make it better.</p>
-    <div class="buttons">
-      <a class="button main" href="https://github.com/frandavid100/leaf/issues/new/choose">Tell us what went wrong</a>
-      <a class="button main" href="https://github.com/frandavid100/leaf/releases">See what’s new</a>
-    </div>
-  </section>
+  <dialog id="more-install" class="detail" aria-labelledby="more-install-title">
+    <form method="dialog"><button aria-label="Close">×</button></form>
+    <h2 id="more-install-title">How to install Leaf</h2>
+    <h3>Linux</h3>
+    <p>The “For Linux” button opens your app store. Nothing happening? <a href="https://dl.flatpark.org/io.github.frandavid100.leaf.flatpakref">Download the installer</a>.</p>
+    <p>You can also install it from the terminal:</p>
+      <div class="code">
+        <pre id="commands">flatpak remote-add --user --if-not-exists flatpark https://dl.flatpark.org/flatpark.flatpakrepo
+flatpak install --user flatpark io.github.frandavid100.leaf</pre>
+        <button type="button" id="copy" data-done="Copied">Copy</button>
+      </div>
+    <p>Or choose another way:</p>
+      <ul class="box">
+          <li><a href="https://github.com/frandavid100/leaf/releases"><span><b>Any Linux, with Flatpak</b><small>One file to download and open</small></span></a></li>
+          <li><a href="https://github.com/frandavid100/leaf/blob/main/docs/UBUNTU.md"><span><b>Ubuntu 26.10</b><small>A package made for your system</small></span></a></li>
+          <li><a href="https://github.com/frandavid100/leaf/blob/main/docs/INSTALLING.md#experimental-appimage"><span><b>Linux, without installing</b><small>An AppImage you can open straight away</small></span></a></li>
+      </ul>
+    <h3>Windows</h3>
+    <p>It installs from the Microsoft Store, where it’s called Leaf Documents. This version is experimental.</p>
+    <h3 id="help-mac">Mac</h3>
+    <p>This version is experimental, for computers with an Apple chip and macOS 15 or later.</p>
+    <p><b>If your Mac won’t open it</b></p>
+    <p>Apple hasn’t reviewed this version, so macOS may block it the first time. If you trust the download, go to System Settings, open Privacy &amp; Security and choose “Open Anyway”.</p>
+  </dialog>
   <section class="close get" id="leaf-get">
     <div class="sky" aria-hidden="true">
       <svg class="a" viewBox="48 14 62 84"><path class="under" d="M58 86C50 58 72 20 108 20c0 36-22 62-50 66Z"/><path class="blade" d="M58 82C50 54 72 16 108 16c0 36-22 62-50 66Z"/><path class="light" d="M58 82C50 54 72 16 108 16l-4 4c-20.6 20.6-36.2 42.5-46.7 61.6Z"/><path class="stem" stroke-width="3" d="M50 96C60 74 78 46 104 20"/></svg>
       <svg class="b" viewBox="48 14 62 84"><path class="under" d="M58 86C50 58 72 20 108 20c0 36-22 62-50 66Z"/><path class="blade" d="M58 82C50 54 72 16 108 16c0 36-22 62-50 66Z"/><path class="light" d="M58 82C50 54 72 16 108 16l-4 4c-20.6 20.6-36.2 42.5-46.7 61.6Z"/><path class="stem" stroke-width="3" d="M50 96C60 74 78 46 104 20"/></svg>
     </div>
     <h2>Your next document starts here.</h2>
-    <p>And the Word ones you already have carry on here.</p>
+    <p>Leaf is a beta: work on copies and <a href="https://github.com/frandavid100/leaf/issues/new/choose">tell us what goes wrong</a>.</p>
     <div class="buttons">
       <a class="button" href="flatpak+https://dl.flatpark.org/io.github.frandavid100.leaf.flatpakref">For Linux</a>
       <a class="button" href="https://apps.microsoft.com/detail/9NKRB194FR16" data-installer="https://get.microsoft.com/installer/download/9NKRB194FR16">For Windows</a>
       <a class="button" href="https://github.com/frandavid100/leaf/releases/download/v0.1.0-beta.2-macos.1/Leaf-0.1.0-beta.2-macos.1-macos-arm64.dmg">For Mac</a>
     </div>
-    <p class="note">Store not opening on Linux? <a href="https://dl.flatpark.org/io.github.frandavid100.leaf.flatpakref">Download the installer</a>.</p>
-    <p class="note">The Windows and Mac versions are experimental. In the Microsoft Store, Leaf is called Leaf Documents.</p>
-    <details>
-      <summary>Won’t open on your Mac?</summary>
-      <p class="note">Apple hasn’t reviewed this version, so macOS may block it the first time. If you trust the download, go to System Settings, open Privacy &amp; Security and choose “Open Anyway”.</p>
-      <p class="note">You need a Mac with an Apple chip and macOS 15 or later.</p>
-    </details>
-    <details>
-      <summary>Other ways to install it on Linux</summary>
-      <ul class="box">
-          <li><a href="https://github.com/frandavid100/leaf/releases"><span><b>Any Linux, with Flatpak</b><small>One file to download and open</small></span></a></li>
-          <li><a href="https://github.com/frandavid100/leaf/blob/main/docs/UBUNTU.md"><span><b>Ubuntu 26.10</b><small>A package made for your system</small></span></a></li>
-          <li><a href="https://github.com/frandavid100/leaf/blob/main/docs/INSTALLING.md#experimental-appimage"><span><b>Linux, without installing</b><small>An AppImage you can open straight away</small></span></a></li>
-      </ul>
-      <div class="code">
-        <pre id="commands">flatpak remote-add --user --if-not-exists flatpark https://dl.flatpark.org/flatpark.flatpakrepo
-flatpak install --user flatpark io.github.frandavid100.leaf</pre>
-        <button type="button" id="copy" data-done="Copied">Copy</button>
-      </div>
-    </details>
+    <p class="note"><a class="more" href="#more-install" aria-haspopup="dialog">Help with installing it</a></p>
   </section>
   <section class="wrap others">
     <a href="stem.html" class="to-stem" data-app="stem"><img src="images/stem.svg" width="128" height="128" alt=""><span><b>Numbers to work out too?</b> <span>Meet Stem</span></span></a>
@@ -195,7 +186,7 @@ flatpak install --user flatpark io.github.frandavid100.leaf</pre>
 </main>
 <footer><div class="wrap">
   <p>Leaf is an independent project. <a href="https://github.com/frandavid100/leaf/blob/main/LICENSE">GPL 3.0 or later</a>.</p>
-  <p>One person designs and tests Leaf, AI agents write much of the code, and the free <a href="https://github.com/storytold/wordcraft">WordCraft</a> engine works behind the scenes. <a href="https://github.com/frandavid100/leaf/blob/main/docs/AI_ASSISTANCE.md">How Leaf is made</a>. <a href="https://github.com/frandavid100/leaf#more-than-a-blank-page">See everything it does</a>.</p>
+  <p>One person designs and tests Leaf, AI agents write much of the code, and the free <a href="https://github.com/storytold/wordcraft">WordCraft</a> engine works behind the scenes. <a href="https://github.com/frandavid100/leaf/blob/main/docs/AI_ASSISTANCE.md">How Leaf is made</a>. <a href="https://github.com/frandavid100/leaf#more-than-a-blank-page">See everything it does</a>. <a href="https://github.com/frandavid100/leaf/releases">See what’s new</a>.</p>
   <p>This website counts visits with <a href="https://www.goatcounter.com">GoatCounter</a>, without cookies or tracking.</p>
 </div></footer>
 <script src="copy.js?v=b21a6fe7"></script>
