@@ -200,11 +200,12 @@ flatpak install --user flatpark io.github.frandavid100.leaf</pre>
           <li><b>Page breaks</b><p>Sometimes a page ends earlier or later than in Word. It happens more when you don’t have the document’s font.</p></li>
           <li><b>Floating tables and drawings</b><p>They don’t always land in the exact spot, especially in old .doc files.</p></li>
           <li><b>What’s lost when saving a .docx</b><p>Of the 5,000, 6 would lose some effect in their pictures or drawings. Leaf warns you when you open them.</p></li>
-          <li><b>Old .doc files</b><p>Almost 1 in 5 has something Leaf doesn’t read, mostly form fields, and from Word 6 and 95 files it only reads the main text. Leaf saves a new .docx and leaves the original alone.</p></li>
+          <li><b>Old .doc files</b><p>1 in 6 has something Leaf doesn’t read, mostly form fields, and from Word 6 and 95 files it only reads the main text. Since beta 3, Leaf warns you about these too when you open them. It saves a new .docx and leaves the original alone.</p></li>
+          <li><b>What’s still lost without warning</b><p>With beta 3, in .doc files: many tables lose their cell borders, some documents lose numbers or bullets, and some highlight colours change. It’s already fixed for the next version.</p></li>
         </ul>
       </details>
       <details>
-        <summary>What’s kept, but can’t be changed yet</summary>
+        <summary>What’s kept from .docx files, but can’t be changed yet</summary>
         <ul>
           <li><b>Charts and diagrams</b><p>Data charts and SmartArt diagrams. 3D charts look flat.</p></li>
           <li><b>Some equations</b><p>You can write and change the simple ones. The more complex ones, only see.</p></li>
@@ -216,7 +217,7 @@ flatpak install --user flatpark io.github.frandavid100.leaf</pre>
         <summary>How we measured it</summary>
         <p>With a <a href="http://napierone.com.s3.eu-north-1.amazonaws.com/index.html">public collection from Edinburgh Napier University</a>: 5,000 .docx and 5,000 .doc files, without picking the easy ones. They’re mostly reports and forms from British public bodies.</p>
         <p>We haven’t compared them with Word open alongside: the number of pages is the one Word noted in each file. A match doesn’t mean that both look identical.</p>
-        <p>Measured on 1 January 2027 with what will be beta 3. Beta 2 can still lose, without warning, the text in some text boxes and the comments in .doc files. <a href="https://github.com/frandavid100/leaf/blob/main/docs/REAL_DOCUMENTS.md">See the full report</a>.</p>
+        <p>Measured on 1 January 2027 with beta 3. Beta 2 can still lose, without warning, the text in some text boxes and the comments in .doc files. <a href="https://github.com/frandavid100/leaf/blob/main/docs/REAL_DOCUMENTS.md">See the full report</a>.</p>
       </details>
     </div>
   </dialog>
