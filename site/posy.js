@@ -185,7 +185,7 @@
     const box = scope?.getBoundingClientRect();
     if (!box || box.bottom < 0 || box.top > innerHeight) return () => {};
     const named = suite || invited ? [[scope, "field"]] : [];
-    for (const [key, selector] of Object.entries(invited ? card : suite ? front : inside)) named.push([scope.querySelector(selector), key]);
+    for (const [key, selector] of Object.entries(invited ? card : suite ? front : inside)) { const part = scope.querySelector(selector); if (part) named.push([part, key]); }
     for (const figure of scope.querySelectorAll(".clip.on")) figure.classList.remove("on"); // the still picture travels
     for (const [element, key] of named) element.style.viewTransitionName = key;
     return () => named.forEach(([element]) => { element.style.viewTransitionName = ""; });
