@@ -22,7 +22,7 @@
 <link rel="alternate" hreflang="de" href="https://frandavid100.github.io/posy/leaf-de.html">
 <link rel="alternate" hreflang="x-default" href="https://frandavid100.github.io/posy/leaf.html">
 <link rel="icon" href="images/leaf.svg" type="image/svg+xml">
-<link rel="stylesheet" href="style.css?v=22467fb7">
+<link rel="stylesheet" href="style.css?v=10b27fd1">
 <script src="posy.js?v=98912138"></script>
 </head>
 <body class="app-leaf">
@@ -85,19 +85,6 @@
       <div class="figure start"><img class="shot" src="images/leaf/en/start.webp" width="1074" height="890" alt="Leaf’s Start screen, with a blank page ready to write on and several templates beside it" loading="lazy"></div>
     </div>
   </section>
-  <dialog id="more-word" class="detail" aria-labelledby="more-word-title">
-    <form method="dialog"><button aria-label="Close">×</button></form>
-    <h2 id="more-word-title">Works with Word</h2>
-    <p>Leaf has opened 10,000 Word documents without crashing or freezing on any of them. Half were .docx and the other half .doc, the old format. It then saved them as .docx and opened them again.</p>
-    <p>Only 1,542 held a reliable record of how many pages they had in Word. In 93% of those, Leaf shows the same number.</p>
-    <h3>What may look different</h3>
-    <ul class="box">
-      <li><b>Page breaks</b><small>Sometimes a page ends earlier or later than in Word, especially if you don’t have the document’s font.</small></li>
-      <li><b>Floating tables and drawings</b><small>They don’t always land in the exact spot, especially in old .doc files.</small></li>
-      <li><b>Some details when saving</b><small>Almost 4 in every 100 .docx files would lose something, like a shadow or an embedded file. Leaf warns you when you open them.</small></li>
-    </ul>
-    <p class="fine">Measured with alpha.49, on 29 December 2026. <a href="https://frandavid100.github.io/leaf/word.html">See all the results</a></p>
-  </dialog>
   <dialog id="more-simple" class="detail" aria-labelledby="more-simple-title">
     <form method="dialog"><button aria-label="Close">×</button></form>
     <h2 id="more-simple-title">Simple</h2>
@@ -197,6 +184,41 @@ flatpak install --user flatpark io.github.frandavid100.leaf</pre>
     <p>We count visits with <a href="https://www.goatcounter.com">GoatCounter</a>, without cookies or tracking. That tells us how many people come and which install buttons they press, but not who they are.</p>
     <h3>In Leaf</h3>
     <p>Leaf doesn’t collect or send personal data, and there’s no sign-up. <a href="https://github.com/frandavid100/leaf/blob/main/docs/PRIVACY.md">Read the privacy policy</a>.</p>
+  </dialog>
+  <dialog id="more-word" class="detail" aria-labelledby="more-word-title">
+    <form method="dialog"><button aria-label="Close">×</button></form>
+    <h2 id="more-word-title">Works with Word</h2>
+    <ul class="figures">
+      <li><strong>10,000</strong><div><b>documents opened</b><p>Half .docx and the other half .doc, the old format. Leaf didn’t crash or freeze on any of them.</p></div></li>
+      <li><strong>10,000</strong><div><b>saved and opened again</b><p>The same ones, saved as .docx, Word’s current format.</p></div></li>
+      <li><strong>94%</strong><div><b>with the same pages as Word</b><p>We can only check 1,542, the ones with a reliable record of how many they had. In 1,459 it matches.</p></div></li>
+    </ul>
+    <div class="folds">
+      <details>
+        <summary>What isn’t perfect yet</summary>
+        <ul>
+          <li><b>Page breaks</b><p>Sometimes a page ends earlier or later than in Word. It happens more when you don’t have the document’s font.</p></li>
+          <li><b>Floating tables and drawings</b><p>They don’t always land in the exact spot, especially in old .doc files.</p></li>
+          <li><b>What’s lost when saving a .docx</b><p>Of the 5,000, 6 would lose some effect in their pictures or drawings. Leaf warns you when you open them.</p></li>
+          <li><b>Old .doc files</b><p>Almost 1 in 5 has something Leaf doesn’t read, mostly form fields, and from Word 6 and 95 files it only reads the main text. Leaf saves a new .docx and leaves the original alone.</p></li>
+        </ul>
+      </details>
+      <details>
+        <summary>What’s kept, but can’t be changed yet</summary>
+        <ul>
+          <li><b>Charts and diagrams</b><p>Data charts and SmartArt diagrams. 3D charts look flat.</p></li>
+          <li><b>Some equations</b><p>You can write and change the simple ones. The more complex ones, only see.</p></li>
+          <li><b>Ink drawings</b><p>Strokes and signatures made with Word’s pens.</p></li>
+          <li><b>Embedded files</b><p>For example, a spreadsheet inside the text. You see its picture, but you can’t open it.</p></li>
+        </ul>
+      </details>
+      <details>
+        <summary>How we measured it</summary>
+        <p>With a <a href="http://napierone.com.s3.eu-north-1.amazonaws.com/index.html">public collection from Edinburgh Napier University</a>: 5,000 .docx and 5,000 .doc files, without picking the easy ones. They’re mostly reports and forms from British public bodies.</p>
+        <p>We haven’t compared them with Word open alongside: the number of pages is the one Word noted in each file. A match doesn’t mean that both look identical.</p>
+        <p>Measured on 1 January 2027 with what will be beta 3. Beta 2 can still lose, without warning, the text in some text boxes and the comments in .doc files. <a href="https://github.com/frandavid100/leaf/blob/main/docs/REAL_DOCUMENTS.md">See the full report</a>.</p>
+      </details>
+    </div>
   </dialog>
 </main>
 <footer><div class="wrap">

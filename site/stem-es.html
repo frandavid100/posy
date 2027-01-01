@@ -22,7 +22,7 @@
 <link rel="alternate" hreflang="de" href="https://frandavid100.github.io/posy/stem-de.html">
 <link rel="alternate" hreflang="x-default" href="https://frandavid100.github.io/posy/stem.html">
 <link rel="icon" href="images/stem.svg" type="image/svg+xml">
-<link rel="stylesheet" href="style.css?v=22467fb7">
+<link rel="stylesheet" href="style.css?v=10b27fd1">
 <script src="posy.js?v=98912138"></script>
 </head>
 <body class="app-stem">
@@ -58,19 +58,19 @@
   <section class="sea">
     <div class="wrap feature">
       <div>
-        <h2><span>Muchos números.</span> <span>Cero agobios.</span></h2>
-        <p>Cada hoja lleva su miniatura, para encontrarla de un vistazo. Las herramientas, en una sola barra y sin estorbar. <a class="more" href="#more-simple" aria-haspopup="dialog">Más información</a></p>
+        <h2><span>¿Quieres sumar?</span> <span>Escribe suma.</span></h2>
+        <p>Las fórmulas hablan tu idioma. Stem te las sugiere mientras escribes y te enseña qué celdas usan. <a class="more" href="#more-simple" aria-haspopup="dialog">Más información</a></p>
       </div>
-      <div class="figure"><img class="shot" src="images/stem-sheets.png" width="1074" height="890" alt="Una hoja de gastos en Stem junto a las miniaturas de las demás" loading="lazy"></div>
+      <div class="clip figure"><img class="shot" src="images/stem-formula.png" width="1074" height="890" alt="Una fórmula a medio escribir en Stem, con las funciones que empiezan igual" loading="lazy"><video class="win" data-src="images/stem-formula.mp4" muted playsinline preload="none" aria-hidden="true" tabindex="-1"></video><button type="button" hidden data-play="Ver en movimiento" data-pause="Pausar" aria-label="Ver en movimiento"></button></div>
     </div>
   </section>
   <section class="sage">
     <div class="wrap feature flip">
       <div>
-        <h2><span>¿Quieres sumar?</span> <span>Escribe suma.</span></h2>
-        <p>Las fórmulas hablan tu idioma. Stem te las sugiere mientras escribes y te enseña qué celdas usan. <a class="more" href="#more-formulas" aria-haspopup="dialog">Más información</a></p>
+        <h2><span>Muchos números.</span> <span>Poco peso.</span></h2>
+        <p>Para abrir un libro, Stem gasta de media menos de la mitad de memoria que cualquiera de las otras tres apps que hemos medido. <a class="more" href="#more-light" aria-haspopup="dialog">Más información</a></p>
       </div>
-      <div class="clip figure"><img class="shot" src="images/stem-formula.png" width="1074" height="890" alt="Una fórmula a medio escribir en Stem, con las funciones que empiezan igual" loading="lazy"><video class="win" data-src="images/stem-formula.mp4" muted playsinline preload="none" aria-hidden="true" tabindex="-1"></video><button type="button" hidden data-play="Ver en movimiento" data-pause="Pausar" aria-label="Ver en movimiento"></button></div>
+      <div class="figure bench"><div class="chart"><h3>Memoria que ocupa cada app, de media</h3><dl><div class=ours><dt>Stem</dt><dd>142 MiB</dd><i style="width:23.4%"></i></div><div><dt>LibreOffice Calc</dt><dd>360 MiB</dd><i style="width:59.3%"></i></div><div><dt>GridCraft</dt><dd>450 MiB</dd><i style="width:74.1%"></i></div><div><dt>OnlyOffice</dt><dd>607 MiB</dd><i style="width:100.0%"></i></div></dl></div></div>
     </div>
   </section>
   <section>
@@ -82,19 +82,6 @@
       <div class="figure"><img class="shot" src="images/stem-total.png" width="1074" height="890" alt="Un libro abierto en Stem con lo que cuesta la app: suscripción, registro, anuncios y total, todo a 0 euros" loading="lazy"></div>
     </div>
   </section>
-  <dialog id="more-excel" class="detail" aria-labelledby="more-excel-title">
-    <form method="dialog"><button aria-label="Cerrar">×</button></form>
-    <h2 id="more-excel-title">Compatible con Excel</h2>
-    <p>Hemos abierto 7.300 libros reales, los hemos cambiado y guardado, y los hemos vuelto a abrir. Stem no se cerró con ninguno ni perdió sus valores.</p>
-    <h3>Lo que conviene saber</h3>
-    <ul class="box">
-      <li><b>Los gráficos</b><small>Si editas uno, puede perder detalles como las barras de error o el 3D. Si no lo tocas, se guarda como estaba.</small></li>
-      <li><b>Las tablas dinámicas</b><small>Se ven y se conservan, pero todavía no puedes crearlas ni cambiarlas.</small></li>
-      <li><b>Las macros</b><small>Se conservan en los .xlsm, pero no se ejecutan.</small></li>
-      <li><b>Los .xls y los .ods</b><small>Se abren, pero se guardan como una copia en otro formato.</small></li>
-    </ul>
-    <p class="fine">Comprobado con la alpha.9. No lo hemos comparado con Microsoft Excel. <a href="excel-es.html">Ver todos los resultados</a></p>
-  </dialog>
   <dialog id="more-simple" class="detail" aria-labelledby="more-simple-title">
     <form method="dialog"><button aria-label="Cerrar">×</button></form>
     <h2 id="more-simple-title">Sencilla</h2>
@@ -105,17 +92,27 @@
       <li><b>Las herramientas, abajo</b><small>Las que más se usan, en una sola barra que puedes cambiar a tu gusto. Las flechas abren el resto de las opciones.</small></li>
       <li><b>El panel, a un lado</b><small>Con una miniatura de cada hoja. También sirve para buscar en todo el libro, y puedes ocultarlo.</small></li>
     </ul>
-  </dialog>
-  <dialog id="more-formulas" class="detail" aria-labelledby="more-formulas-title">
-    <form method="dialog"><button aria-label="Cerrar">×</button></form>
-    <h2 id="more-formulas-title">Las fórmulas</h2>
+    <h3>Las fórmulas</h3>
     <p>Escribe el signo igual y las primeras letras. Stem te enseña las funciones que empiezan así: elige una y sigue.</p>
     <ul class="box">
       <li><b>En tu idioma</b><small>Con Stem en español escribes SUMA; en inglés, SUM. El libro se guarda igual en los dos casos.</small></li>
       <li><b>Las celdas que usan</b><small>Stem te las señala en la hoja mientras escribes.</small></li>
-      <li><b>Tablas y filtros</b><small>Para ordenar una lista larga y quedarte solo con lo que buscas.</small></li>
-      <li><b>Gráficos</b><small>Elige los datos, elige el gráfico y sigue con lo tuyo.</small></li>
     </ul>
+  </dialog>
+  <dialog id="more-light" class="detail" aria-labelledby="more-light-title">
+    <form method="dialog"><button aria-label="Cerrar">×</button></form>
+    <h2 id="more-light-title">Ligera</h2>
+    <p>Hemos abierto los mismos 12 libros en cuatro apps, desde una hoja en blanco hasta una lista de 60.000 filas. Esta es la memoria que ocupa cada una, de media:</p>
+    <table class="bars">
+      <tr class=ours><th scope="row">Stem</th><td><i style="width:23.4%"></i></td><td>142 MiB</td></tr>
+      <tr><th scope="row">LibreOffice Calc</th><td><i style="width:59.3%"></i></td><td>360 MiB</td></tr>
+      <tr><th scope="row">GridCraft</th><td><i style="width:74.1%"></i></td><td>450 MiB</td></tr>
+      <tr><th scope="row">OnlyOffice</th><td><i style="width:100.0%"></i></td><td>607 MiB</td></tr>
+    </table>
+    <p>Stem fue la que menos ocupó con los 12. Usa el motor de GridCraft, y buena parte de lo que sabe hacer con tus libros se lo debe a sus autores.</p>
+    <p>Es lo que ocupan al abrir. Con la alpha.9, cambiar una celda en una hoja de 60.000 filas o más dispara la memoria, y Stem puede acabar ocupando más que Calc. El arreglo llegará con la próxima versión.</p>
+    <h3>Cómo lo hemos medido</h3>
+    <p class=fine>El 1 de enero de 2027, en un ordenador con Linux, un procesador Intel Core i5-13400 y una tarjeta Radeon RX 6650 XT. Abrimos cada libro tres veces y sumamos la memoria de la tarjeta gráfica. Versiones: Stem 0.1.0-alpha.9, LibreOffice 26.8.4, GridCraft 0.20.0 y OnlyOffice 10.0.5, todas en Flatpak. En otro ordenador, las cifras pueden cambiar.</p>
   </dialog>
   <dialog id="more-free" class="detail" aria-labelledby="more-free-title">
     <form method="dialog"><button aria-label="Cerrar">×</button></form>
@@ -188,6 +185,41 @@ flatpak install flatpark io.github.frandavid100.stem</pre>
     <p>Contamos las visitas con <a href="https://www.goatcounter.com">GoatCounter</a>, sin cookies ni seguimiento. Así sabemos cuánta gente viene y qué botones de instalar pulsa, pero no quién es.</p>
     <h3>En Stem</h3>
     <p>Stem no recoge ni envía datos personales, y no hace falta registrarse. <a href="https://github.com/frandavid100/stem/blob/main/docs/PRIVACY.md">Leer la política de privacidad</a>.</p>
+  </dialog>
+  <dialog id="more-excel" class="detail" aria-labelledby="more-excel-title">
+    <form method="dialog"><button aria-label="Cerrar">×</button></form>
+    <h2 id="more-excel-title">Compatible con Excel</h2>
+    <ul class="figures">
+      <li><strong>7.300</strong><div><b>libros cambiados y guardados</b><p>Son libros reales. Stem no se cerró con ninguno.</p></div></li>
+      <li><strong>0</strong><div><b>valores perdidos</b><p>Los volvimos a abrir y comparamos lo que había en sus celdas.</p></div></li>
+      <li><strong>792</strong><div><b>libros difíciles</b><p>Muchos están dañados o son raros a propósito. Stem abrió 748, avisó de que no podía con los otros 44 y no se cerró con ninguno.</p></div></li>
+    </ul>
+    <div class="folds">
+      <details>
+        <summary>Lo que aún no sale perfecto</summary>
+        <ul>
+          <li><b>Los gráficos que editas</b><p>Si cambias algo en un gráfico que venía en el archivo, aunque sea el título, pierde sin avisar detalles como los límites de los ejes, las etiquetas, las barras de error o el 3D. Si no lo tocas, se guarda como estaba. El arreglo llegará con la próxima versión.</p></li>
+          <li><b>Los .xls, .ods y .xlsb</b><p>Los .xls y los .ods se abren sin algunas partes, y de los .xlsb solo se leen los datos y las fórmulas. Los tres se guardan como una copia en otro formato.</p></li>
+          <li><b>Lo que se ve distinto</b><p>Los conjuntos de iconos son puntos de color, y las barras de datos son lisas. En el archivo siguen como estaban.</p></li>
+        </ul>
+      </details>
+      <details>
+        <summary>Lo que se conserva, pero aún no se puede cambiar</summary>
+        <ul>
+          <li><b>Las tablas dinámicas</b><p>Las ves como se actualizaron por última vez.</p></li>
+          <li><b>Los formatos condicionales</b><p>Colorean las celdas como siempre, pero todavía no puedes crear otros.</p></li>
+          <li><b>Las listas de valores permitidos</b><p>Todavía no se ven, pero siguen en el archivo.</p></li>
+          <li><b>Las macros</b><p>Siguen en el .xlsm, pero Stem no las ejecuta nunca.</p></li>
+        </ul>
+        <p><a href="https://github.com/frandavid100/stem/blob/main/docs/FILES_ES.md">Ver la lista completa</a></p>
+      </details>
+      <details>
+        <summary>Cómo lo hemos medido</summary>
+        <p>Con libros públicos. Abrimos cada uno, hicimos cambios al azar, los deshicimos y los rehicimos, lo guardamos y comparamos el resultado.</p>
+        <p>No los hemos comparado con Microsoft Excel. Que los valores se conserven no significa que los libros se vean idénticos.</p>
+        <p>Medido con la alpha.9, publicada el 31 de diciembre de 2026. <a href="https://github.com/frandavid100/stem/releases/tag/v0.1.0-alpha.9">Ver las notas de esa versión</a>.</p>
+      </details>
+    </div>
   </dialog>
 </main>
 <footer><div class="wrap">

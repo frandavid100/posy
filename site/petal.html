@@ -22,7 +22,7 @@
 <link rel="alternate" hreflang="de" href="https://frandavid100.github.io/posy/petal-de.html">
 <link rel="alternate" hreflang="x-default" href="https://frandavid100.github.io/posy/petal.html">
 <link rel="icon" href="images/petal.svg" type="image/svg+xml">
-<link rel="stylesheet" href="style.css?v=22467fb7">
+<link rel="stylesheet" href="style.css?v=10b27fd1">
 <script src="posy.js?v=98912138"></script>
 </head>
 <body class="app-petal">
@@ -82,18 +82,6 @@
       <div class="figure"><img class="shot" src="images/en/petal-thanks.png" width="1074" height="890" alt="The last slide of a presentation in Petal: it says thank you, among flowers and bees" loading="lazy"></div>
     </div>
   </section>
-  <dialog id="more-powerpoint" class="detail" aria-labelledby="more-powerpoint-title">
-    <form method="dialog"><button aria-label="Close">×</button></form>
-    <h2 id="more-powerpoint-title">Works with PowerPoint</h2>
-    <p>We’ve tried Petal with more than 7,000 real presentations. It opens them, saves them and opens them again without crashing.</p>
-    <h3>Good to know</h3>
-    <ul class="box">
-      <li><b>It warns you before saving</b><small>Petal compares your file with what it’s about to save. If it sees that something would be lost, it tells you and offers to save a copy.</small></li>
-      <li><b>Macros</b><small>They aren’t kept yet.</small></li>
-      <li><b>The look</b><small>The odd complicated slide may look a little different.</small></li>
-    </ul>
-    <p class="fine">Checked with beta.1. We haven’t compared it with Microsoft PowerPoint. <a href="powerpoint.html">See all the results</a></p>
-  </dialog>
   <dialog id="more-simple" class="detail" aria-labelledby="more-simple-title">
     <form method="dialog"><button aria-label="Close">×</button></form>
     <h2 id="more-simple-title">Simple</h2>
@@ -187,6 +175,48 @@ flatpak install flatpark io.github.frandavid100.petal</pre>
     <p>We count visits with <a href="https://www.goatcounter.com">GoatCounter</a>, without cookies or tracking. That tells us how many people come and which install buttons they press, but not who they are.</p>
     <h3>In Petal</h3>
     <p>Petal doesn’t collect or send personal data, and there’s no sign-up. <a href="https://github.com/frandavid100/petal/blob/main/docs/PRIVACY.md">Read the privacy policy</a>.</p>
+  </dialog>
+  <dialog id="more-powerpoint" class="detail" aria-labelledby="more-powerpoint-title">
+    <form method="dialog"><button aria-label="Close">×</button></form>
+    <h2 id="more-powerpoint-title">Works with PowerPoint</h2>
+    <ul class="figures">
+      <li><strong>5,359</strong><div><b>.pptx presentations</b><p>Petal opened them, saved them and opened them again. It didn’t crash or freeze on any of them.</p></div></li>
+      <li><strong>2,103</strong><div><b>.ppt presentations</b><p>The old format, with the same result. Petal saves a new file and leaves the original alone.</p></div></li>
+      <li><strong>57,000</strong><div><b>random changes, more or less</b><p>We edited real presentations over and over, to see if Petal could take it. It didn’t crash either.</p></div></li>
+    </ul>
+    <div class="folds">
+      <details>
+        <summary>What you can open and change</summary>
+        <ul>
+          <li><b>The files</b><p>It opens .pptx, .potx, .ppsx, .pptm and the older .ppt, .pot and .pps. It saves as .pptx, .potx and .ppsx. LibreOffice’s .odp files, not yet.</p></li>
+          <li><b>The slides</b><p>Text, pictures, shapes, tables, charts and their data, comments, notes, layouts, backgrounds, themes, transitions and animations.</p></li>
+        </ul>
+      </details>
+      <details>
+        <summary>What isn’t perfect yet</summary>
+        <ul>
+          <li><b>Macros and digital signatures</b><p>A presentation with macros is saved without them, and a signature is no longer valid if you change anything. Petal warns you before saving.</p></li>
+          <li><b>Some pictures from PowerPoint for Mac</b><p>They carry a PDF copy inside that Petal loses without warning. The picture is still there, but it may look less sharp in that program.</p></li>
+          <li><b>What looks different</b><p>Text that shrinks to fit, 3D charts and the odd SmartArt diagram. If you don’t have a file’s font, Petal uses a similar one.</p></li>
+          <li><b>Old .ppt files</b><p>Some old Mac pictures, the shadow of WordArt and 3D effects don’t show.</p></li>
+        </ul>
+      </details>
+      <details>
+        <summary>What’s kept, but can’t be changed yet</summary>
+        <ul>
+          <li><b>SmartArt, equations and ink</b><p>Also 3D models and objects from other programs. You can move and resize them.</p></li>
+          <li><b>The newest charts</b><p>Like waterfall or funnel charts, and those that mix bars with points.</p></li>
+          <li><b>How it’s organised</b><p>Links, sections, slide size, slide masters, and headers and footers.</p></li>
+          <li><b>Videos and sounds</b><p>They play as the file says, but you can’t change where they start and end.</p></li>
+        </ul>
+      </details>
+      <details>
+        <summary>How we measured it</summary>
+        <p>With real PowerPoint presentations. Automatic tests check what you see and what gets saved.</p>
+        <p>Nobody has checked the result in Microsoft PowerPoint yet. Petal opening a file doesn’t mean that it looks identical.</p>
+        <p>Measured with beta.1, published on 31 December 2026. <a href="https://github.com/frandavid100/petal/releases/tag/v0.1.0-beta.1">See the notes for that version</a>.</p>
+      </details>
+    </div>
   </dialog>
 </main>
 <footer><div class="wrap">

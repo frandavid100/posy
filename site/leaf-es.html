@@ -22,7 +22,7 @@
 <link rel="alternate" hreflang="de" href="https://frandavid100.github.io/posy/leaf-de.html">
 <link rel="alternate" hreflang="x-default" href="https://frandavid100.github.io/posy/leaf.html">
 <link rel="icon" href="images/leaf.svg" type="image/svg+xml">
-<link rel="stylesheet" href="style.css?v=22467fb7">
+<link rel="stylesheet" href="style.css?v=10b27fd1">
 <script src="posy.js?v=98912138"></script>
 </head>
 <body class="app-leaf">
@@ -85,19 +85,6 @@
       <div class="figure start"><img class="shot" src="images/leaf/es/start.webp" width="1074" height="890" alt="La pantalla de Inicio de Leaf, con una página en blanco lista para escribir y varias plantillas al lado" loading="lazy"></div>
     </div>
   </section>
-  <dialog id="more-word" class="detail" aria-labelledby="more-word-title">
-    <form method="dialog"><button aria-label="Cerrar">×</button></form>
-    <h2 id="more-word-title">Compatible con Word</h2>
-    <p>Leaf ha abierto 10.000 documentos de Word sin cerrarse ni quedarse colgado con ninguno. La mitad eran .docx y la otra mitad .doc, el formato antiguo. Después los guardó como .docx y volvió a abrirlos.</p>
-    <p>Solo 1.542 guardaban un dato fiable de cuántas páginas tenían en Word. En el 93 % de ellos, Leaf muestra las mismas.</p>
-    <h3>Lo que puede verse distinto</h3>
-    <ul class="box">
-      <li><b>Los saltos de página</b><small>A veces una página termina antes o después que en Word, sobre todo si te falta la letra del documento.</small></li>
-      <li><b>Las tablas y los dibujos flotantes</b><small>No siempre quedan en su sitio exacto, sobre todo en los .doc antiguos.</small></li>
-      <li><b>Algunos detalles al guardar</b><small>Casi 4 de cada 100 .docx perderían algo, como una sombra o un archivo incrustado. Leaf te avisa al abrirlos.</small></li>
-    </ul>
-    <p class="fine">Medido con la alpha.49, el 29 de diciembre de 2026. <a href="https://frandavid100.github.io/leaf/word-es.html">Ver todos los resultados</a></p>
-  </dialog>
   <dialog id="more-simple" class="detail" aria-labelledby="more-simple-title">
     <form method="dialog"><button aria-label="Cerrar">×</button></form>
     <h2 id="more-simple-title">Sencilla</h2>
@@ -197,6 +184,41 @@ flatpak install --user flatpark io.github.frandavid100.leaf</pre>
     <p>Contamos las visitas con <a href="https://www.goatcounter.com">GoatCounter</a>, sin cookies ni seguimiento. Así sabemos cuánta gente viene y qué botones de instalar pulsa, pero no quién es.</p>
     <h3>En Leaf</h3>
     <p>Leaf no recoge ni envía datos personales, y no hace falta registrarse. <a href="https://github.com/frandavid100/leaf/blob/main/docs/PRIVACY.md">Leer la política de privacidad</a>.</p>
+  </dialog>
+  <dialog id="more-word" class="detail" aria-labelledby="more-word-title">
+    <form method="dialog"><button aria-label="Cerrar">×</button></form>
+    <h2 id="more-word-title">Compatible con Word</h2>
+    <ul class="figures">
+      <li><strong>10.000</strong><div><b>documentos abiertos</b><p>La mitad .docx y la otra mitad .doc, el formato antiguo. Leaf no se cerró ni se quedó colgado con ninguno.</p></div></li>
+      <li><strong>10.000</strong><div><b>guardados y vueltos a abrir</b><p>Los mismos, guardados como .docx, el formato actual de Word.</p></div></li>
+      <li><strong>94 %</strong><div><b>con las mismas páginas que Word</b><p>Solo se puede comprobar en 1.542, los que guardan un dato fiable de cuántas tenían. En 1.459 coincide.</p></div></li>
+    </ul>
+    <div class="folds">
+      <details>
+        <summary>Lo que aún no sale perfecto</summary>
+        <ul>
+          <li><b>Los saltos de página</b><p>A veces una página termina antes o después que en Word. Pasa más cuando te falta la letra del documento.</p></li>
+          <li><b>Las tablas y los dibujos flotantes</b><p>No siempre quedan en su sitio exacto, sobre todo en los .doc antiguos.</p></li>
+          <li><b>Lo que se pierde al guardar un .docx</b><p>De los 5.000, 6 perderían algún efecto de sus imágenes o dibujos. Leaf te avisa al abrirlos.</p></li>
+          <li><b>Los .doc antiguos</b><p>Casi 1 de cada 5 tiene algo que Leaf no lee, sobre todo campos de formulario, y de los de Word 6 y 95 solo lee el texto principal. Leaf guarda un .docx nuevo y no toca el original.</p></li>
+        </ul>
+      </details>
+      <details>
+        <summary>Lo que se conserva, pero aún no se puede cambiar</summary>
+        <ul>
+          <li><b>Gráficos y diagramas</b><p>Los gráficos de datos y los diagramas de SmartArt. Los gráficos en 3D se ven planos.</p></li>
+          <li><b>Algunas ecuaciones</b><p>Las sencillas se pueden escribir y cambiar. Las más complejas, solo ver.</p></li>
+          <li><b>Dibujos a mano</b><p>Los trazos y las firmas hechos con las plumas de Word.</p></li>
+          <li><b>Archivos incrustados</b><p>Por ejemplo, una hoja de cálculo dentro del texto. Ves su imagen, pero no la puedes abrir.</p></li>
+        </ul>
+      </details>
+      <details>
+        <summary>Cómo lo hemos medido</summary>
+        <p>Con una <a href="http://napierone.com.s3.eu-north-1.amazonaws.com/index.html">colección pública de la Universidad Napier de Edimburgo</a>: 5.000 .docx y 5.000 .doc, sin elegir los fáciles. Son sobre todo informes y formularios de organismos británicos.</p>
+        <p>No los hemos comparado con Word abierto al lado: el número de páginas es el que Word dejó apuntado en cada archivo. Que coincida no significa que los dos se vean idénticos.</p>
+        <p>Medido el 1 de enero de 2027 con lo que será la beta 3. La beta 2 todavía puede perder sin avisar el texto de algunos cuadros de texto, y los comentarios de los .doc. <a href="https://github.com/frandavid100/leaf/blob/main/docs/REAL_DOCUMENTS.md">Ver el informe completo, en inglés</a>.</p>
+      </details>
+    </div>
   </dialog>
 </main>
 <footer><div class="wrap">
