@@ -22,7 +22,7 @@
 <link rel="alternate" hreflang="de" href="https://frandavid100.github.io/posy/petal-de.html">
 <link rel="alternate" hreflang="x-default" href="https://frandavid100.github.io/posy/petal.html">
 <link rel="icon" href="images/petal.svg" type="image/svg+xml">
-<link rel="stylesheet" href="style.css?v=10b27fd1">
+<link rel="stylesheet" href="style.css?v=a1f6e5f3">
 <script src="posy.js?v=98912138"></script>
 </head>
 <body class="app-petal">
@@ -67,10 +67,10 @@
   <section class="sage">
     <div class="wrap feature flip">
       <div>
-        <h2><span>Y ahora,</span> <span>que te miren.</span></h2>
-        <p>Un clic, y tu presentación llena la pantalla. Tus notas esperan en otra, donde solo las ves tú. <a class="more" href="#more-show" aria-haspopup="dialog">Más información</a></p>
+        <h2><span>Ligera</span> <span>como un pétalo.</span></h2>
+        <p>Para abrir una presentación, Petal gasta de media menos de la mitad de memoria que LibreOffice Impress, y una cuarta parte que OnlyOffice. <a class="more" href="#more-light" aria-haspopup="dialog">Más información</a></p>
       </div>
-      <div class="clip figure"><img class="shot" src="images/petal-show.png" width="1074" height="624" alt="Una diapositiva a pantalla completa" loading="lazy"><video class="wide" data-src="images/petal-show.mp4" muted playsinline preload="none" aria-hidden="true" tabindex="-1"></video><button type="button" hidden data-play="Ver en movimiento" data-pause="Pausar" aria-label="Ver en movimiento"></button></div>
+      <div class="figure bench"><div class="chart"><h3>Memoria que ocupa cada app, de media</h3><dl><div class=ours><dt>Petal</dt><dd>154 MiB</dd><i style="width:25.0%"></i></div><div><dt>LibreOffice Impress</dt><dd>379 MiB</dd><i style="width:61.5%"></i></div><div><dt>OnlyOffice</dt><dd>616 MiB</dd><i style="width:100.0%"></i></div></dl></div></div>
     </div>
   </section>
   <section>
@@ -92,10 +92,8 @@
       <li><b>Las herramientas, abajo</b><small>Las que más se usan, en una sola barra que puedes cambiar a tu gusto. Las flechas abren el resto de las opciones.</small></li>
       <li><b>El panel, a un lado</b><small>Con todas tus diapositivas en miniatura, para saltar de una a otra. Puedes ocultarlo.</small></li>
     </ul>
-  </dialog>
-  <dialog id="more-show" class="detail" aria-labelledby="more-show-title">
-    <form method="dialog"><button aria-label="Cerrar">×</button></form>
-    <h2 id="more-show-title">El momento de presentar</h2>
+    <h3>El momento de presentar</h3>
+    <img class="shot" src="images/petal-show.png" width="1074" height="624" alt="Una diapositiva a pantalla completa" loading="lazy">
     <p>Pulsa el botón de presentar y la diapositiva llena la pantalla.</p>
     <ul class="box">
       <li><b>Tus notas, solo para ti</b><small>Con otra pantalla o un proyector, el público ve la diapositiva y tú, además, tus notas.</small></li>
@@ -103,6 +101,20 @@
       <li><b>Vídeos y sonidos</b><small>Se reproducen durante la presentación.</small></li>
       <li><b>Para repartirla</b><small>Guárdala en PDF o imprímela.</small></li>
     </ul>
+  </dialog>
+  <dialog id="more-light" class="detail" aria-labelledby="more-light-title">
+    <form method="dialog"><button aria-label="Cerrar">×</button></form>
+    <h2 id="more-light-title">Ligera</h2>
+    <p>Hemos abierto las mismas 11 presentaciones en tres apps, desde una en blanco hasta una de 100 diapositivas. Esta es la memoria que ocupa cada una, de media:</p>
+    <table class="bars">
+      <tr class=ours><th scope="row">Petal</th><td><i style="width:25.0%"></i></td><td>154 MiB</td></tr>
+      <tr><th scope="row">LibreOffice Impress</th><td><i style="width:61.5%"></i></td><td>379 MiB</td></tr>
+      <tr><th scope="row">OnlyOffice</th><td><i style="width:100.0%"></i></td><td>616 MiB</td></tr>
+    </table>
+    <p>Petal fue la que menos ocupó con las 11, y en 10 se quedó por debajo de la mitad que Impress. La excepción fue una presentación con texto en muchos idiomas: un 69 %.</p>
+    <p>Es lo que ocupan al abrir, en un ordenador con tarjeta gráfica. Sin ella, Petal gasta bastante más y, con presentaciones cortas, puede superar a Impress. El arreglo llegará con la próxima versión.</p>
+    <h3>Cómo lo hemos medido</h3>
+    <p class=fine>El 1 de enero de 2027, en un ordenador con Linux, un procesador Intel Core i5-13400 y una tarjeta Radeon RX 6650 XT. Abrimos cada presentación tres veces y sumamos la memoria de la tarjeta gráfica. Versiones: Petal 0.1.0-alpha.5, LibreOffice 26.8.4 y OnlyOffice 10.0.5, todas en Flatpak. En otro ordenador, las cifras pueden cambiar.</p>
   </dialog>
   <dialog id="more-free" class="detail" aria-labelledby="more-free-title">
     <form method="dialog"><button aria-label="Cerrar">×</button></form>

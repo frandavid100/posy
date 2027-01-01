@@ -22,7 +22,7 @@
 <link rel="alternate" hreflang="de" href="https://frandavid100.github.io/posy/petal-de.html">
 <link rel="alternate" hreflang="x-default" href="https://frandavid100.github.io/posy/petal.html">
 <link rel="icon" href="images/petal.svg" type="image/svg+xml">
-<link rel="stylesheet" href="style.css?v=10b27fd1">
+<link rel="stylesheet" href="style.css?v=a1f6e5f3">
 <script src="posy.js?v=98912138"></script>
 </head>
 <body class="app-petal">
@@ -67,10 +67,10 @@
   <section class="sage">
     <div class="wrap feature flip">
       <div>
-        <h2><span>And now,</span> <span>all eyes on you.</span></h2>
-        <p>One click, and your presentation fills the screen. Your notes wait on another, where only you can see them. <a class="more" href="#more-show" aria-haspopup="dialog">Learn more</a></p>
+        <h2><span>Light</span> <span>as a petal.</span></h2>
+        <p>To open a presentation, Petal uses less than half the memory of LibreOffice Impress, on average, and a quarter of what OnlyOffice uses. <a class="more" href="#more-light" aria-haspopup="dialog">Learn more</a></p>
       </div>
-      <div class="clip figure"><img class="shot" src="images/en/petal-show.png" width="1074" height="624" alt="A slide filling the whole screen" loading="lazy"><video class="wide" data-src="images/en/petal-show.mp4" muted playsinline preload="none" aria-hidden="true" tabindex="-1"></video><button type="button" hidden data-play="See it in motion" data-pause="Pause" aria-label="See it in motion"></button></div>
+      <div class="figure bench"><div class="chart"><h3>Average memory each app uses</h3><dl><div class=ours><dt>Petal</dt><dd>154 MiB</dd><i style="width:25.0%"></i></div><div><dt>LibreOffice Impress</dt><dd>379 MiB</dd><i style="width:61.5%"></i></div><div><dt>OnlyOffice</dt><dd>616 MiB</dd><i style="width:100.0%"></i></div></dl></div></div>
     </div>
   </section>
   <section>
@@ -92,10 +92,8 @@
       <li><b>The tools, at the bottom</b><small>The ones you use most, in a single bar you can change to your liking. The arrows open the rest of the options.</small></li>
       <li><b>The sidebar, out of the way</b><small>With thumbnails of all your slides, to jump from one to another. You can hide it.</small></li>
     </ul>
-  </dialog>
-  <dialog id="more-show" class="detail" aria-labelledby="more-show-title">
-    <form method="dialog"><button aria-label="Close">×</button></form>
-    <h2 id="more-show-title">Time to present</h2>
+    <h3>Time to present</h3>
+    <img class="shot" src="images/en/petal-show.png" width="1074" height="624" alt="A slide filling the whole screen" loading="lazy">
     <p>Press the present button and the slide fills the screen.</p>
     <ul class="box">
       <li><b>Your notes, just for you</b><small>With a second screen or a projector, the audience sees the slide and you see your notes too.</small></li>
@@ -103,6 +101,20 @@
       <li><b>Videos and sounds</b><small>They play during the presentation.</small></li>
       <li><b>To hand it out</b><small>Save it as a PDF or print it.</small></li>
     </ul>
+  </dialog>
+  <dialog id="more-light" class="detail" aria-labelledby="more-light-title">
+    <form method="dialog"><button aria-label="Close">×</button></form>
+    <h2 id="more-light-title">Light</h2>
+    <p>We opened the same 11 presentations in three apps, from a blank one to one with 100 slides. This is the memory each one uses, on average:</p>
+    <table class="bars">
+      <tr class=ours><th scope="row">Petal</th><td><i style="width:25.0%"></i></td><td>154 MiB</td></tr>
+      <tr><th scope="row">LibreOffice Impress</th><td><i style="width:61.5%"></i></td><td>379 MiB</td></tr>
+      <tr><th scope="row">OnlyOffice</th><td><i style="width:100.0%"></i></td><td>616 MiB</td></tr>
+    </table>
+    <p>Petal used the least with all 11, and with 10 of them it stayed under half of what Impress used. The exception was a presentation with text in many languages: 69%.</p>
+    <p>This is what they use on opening, on a computer with a graphics card. Without one, Petal uses quite a bit more and, with short presentations, may use more than Impress. The fix will come with the next version.</p>
+    <h3>How we measured it</h3>
+    <p class=fine>On 1 January 2027, on a Linux computer with an Intel Core i5-13400 processor and a Radeon RX 6650 XT card. We opened each presentation three times and included graphics card memory. Versions: Petal 0.1.0-alpha.5, LibreOffice 26.8.4 and OnlyOffice 10.0.5, all as Flatpaks. On another computer, the figures may differ.</p>
   </dialog>
   <dialog id="more-free" class="detail" aria-labelledby="more-free-title">
     <form method="dialog"><button aria-label="Close">×</button></form>

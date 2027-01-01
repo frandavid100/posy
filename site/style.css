@@ -309,3 +309,4 @@ footer ul{display:flex;flex-wrap:wrap;gap:6px 22px;list-style:none;margin-top:14
 @media(max-width:520px){.figures li{grid-template-columns:1fr;gap:8px}.figures strong{font-size:34px}}
 @media(prefers-reduced-motion:no-preference){@supports(interpolate-size:allow-keywords){.folds{interpolate-size:allow-keywords}.folds details::details-content{height:0;overflow:clip;transition:height .24s ease,content-visibility .24s allow-discrete}.folds [open]::details-content{height:auto}}}
 .app-stem .ours i{background:light-dark(#26a269,#57e389)}
+.app-petal .ours i{background:light-dark(#ff7800,#ffa348)}
