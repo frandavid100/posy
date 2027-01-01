@@ -110,7 +110,6 @@
       <tr><th scope="row">OnlyOffice</th><td><i style="width:100.0%"></i></td><td>607 MiB</td></tr>
     </table>
     <p>Stem fue la que menos ocupó con los 12. Usa el motor de GridCraft, y buena parte de lo que sabe hacer con tus libros se lo debe a sus autores.</p>
-    <p>Es lo que ocupan al abrir. Con la alpha.9, cambiar una celda en una hoja de 60.000 filas o más dispara la memoria, y Stem puede acabar ocupando más que Calc. El arreglo llegará con la próxima versión.</p>
     <h3>Cómo lo hemos medido</h3>
     <p class=fine>El 1 de enero de 2027, en un ordenador con Linux, un procesador Intel Core i5-13400 y una tarjeta Radeon RX 6650 XT. Abrimos cada libro tres veces y sumamos la memoria de la tarjeta gráfica. Versiones: Stem 0.1.0-alpha.9, LibreOffice 26.8.4, GridCraft 0.20.0 y OnlyOffice 10.0.5, todas en Flatpak. En otro ordenador, las cifras pueden cambiar.</p>
   </dialog>
@@ -159,7 +158,7 @@ flatpak install flatpark io.github.frandavid100.stem</pre>
   <section class="close get" id="stem-conseguir">
     <div class="sky" aria-hidden="true"><svg class="a" viewBox="36 2 56 60"><path class="stem-stalk" d="M64 64C64 44 63 34 65 20"/><path class="under" d="M63 34C52 36 42 30 40 20c12-2 21 4 23 14ZM65 26c3-10 11-15 23-14-2 10-11 15-23 14Z"/><path class="blade" d="M63 30C52 32 42 26 40 16c12-2 21 4 23 14ZM65 22c3-10 11-15 23-14-2 10-11 15-23 14Z"/><path class="light" d="M40 16c12-2 21 4 23 14ZM65 22c3-10 11-15 23-14Z"/></svg><svg class="b" viewBox="36 2 56 60"><path class="stem-stalk" d="M64 64C64 44 63 34 65 20"/><path class="under" d="M63 34C52 36 42 30 40 20c12-2 21 4 23 14ZM65 26c3-10 11-15 23-14-2 10-11 15-23 14Z"/><path class="blade" d="M63 30C52 32 42 26 40 16c12-2 21 4 23 14ZM65 22c3-10 11-15 23-14-2 10-11 15-23 14Z"/><path class="light" d="M40 16c12-2 21 4 23 14ZM65 22c3-10 11-15 23-14Z"/></svg></div>
     <h2>Tus cuentas empiezan aquí.</h2>
-    <p>Stem está en fase alfa: trabaja con copias y <a href="https://github.com/frandavid100/stem/issues/new">cuéntanos qué falla</a>.</p>
+    <p>Stem está en fase beta: trabaja con copias y <a href="https://github.com/frandavid100/stem/issues/new">cuéntanos qué falla</a>.</p>
     <div class="buttons">
       <a class="button" href="flatpak+https://dl.flatpark.org/io.github.frandavid100.stem.flatpakref">Para Linux</a>
       <a class="button" href="https://github.com/frandavid100/stem/releases/download/v0.1.0-beta.1-windows.1/Stem-0.1.0-beta.1-windows.1-x86_64-setup.exe">Para Windows</a>
@@ -198,7 +197,6 @@ flatpak install flatpark io.github.frandavid100.stem</pre>
       <details>
         <summary>Lo que aún no sale perfecto</summary>
         <ul>
-          <li><b>Los gráficos que editas</b><p>Si cambias algo en un gráfico que venía en el archivo, aunque sea el título, pierde sin avisar detalles como los límites de los ejes, las etiquetas, las barras de error o el 3D. Si no lo tocas, se guarda como estaba. El arreglo llegará con la próxima versión.</p></li>
           <li><b>Los .xls, .ods y .xlsb</b><p>Los .xls y los .ods se abren sin algunas partes, y de los .xlsb solo se leen los datos y las fórmulas. Los tres se guardan como una copia en otro formato.</p></li>
           <li><b>Lo que se ve distinto</b><p>Los conjuntos de iconos son puntos de color, y las barras de datos son lisas. En el archivo siguen como estaban.</p></li>
         </ul>
