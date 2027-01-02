@@ -226,8 +226,8 @@
     addEventListener("click", (event) => {
       try {
         const href = event.target.closest?.(".band .buttons a, #todas, .get a, .state a, .detail a")?.href || "";
-        const store = /9NKRB194FR16/i.test(href); // Leaf in the Microsoft Store
-        const app = store ? "leaf" : /frandavid100[./](leaf|stem|petal)/.exec(href)?.[1];
+        const store = /9NKRB194FR16/i.test(href) ? "leaf" : /9NGGPZPW4TZ8/i.test(href) ? "petal" : ""; // In the Microsoft Store
+        const app = store || /frandavid100[./](leaf|stem|petal)/.exec(href)?.[1];
         const system = store || /windows/i.test(href) ? "windows" : /macos/i.test(href) ? "mac" : /flatpak|UBUNTU|appimage/i.test(href) ? "linux" : "";
         if (app && system) window.goatcounter.count?.({ path: `install-${app}-${system}`, title: `Install ${app} on ${system}`, event: true });
       } catch {} // counting must never get in the way of a download
